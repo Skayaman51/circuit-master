@@ -1,0 +1,174 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const COLORS=['#61717a','#65e8c1','#ffb54d','#92a9ff','#ef8cd9'];
+const STORAGE='circuit-master.v3';
+let data={active:1,levels:{}},storageOK=true;
+try{const raw=localStorage.getItem(STORAGE)||localStorage.getItem('circuit-master.v2');if(raw){const parsed=JSON.parse(raw);if(parsed&&parsed.levels&&LEVELS.some(l=>l.id===parsed.active))data=parsed;}}catch(e){storageOK=false;}
+let level,states,selected=null,undoStack=[],moves=0,elapsed=0,assisted=false,hintsUsed=0,solutionSeen=false,finished=false,showErrors=false,lastTick=Date.now();
+let drag=null,suppressClick=false;
+const copy=o=>JSON.parse(JSON.stringify(o));
+const get=id=>states.find(s=>s.id===id);
+const piece=id=>level.pieces.find(p=>p.id===id);
+const isFixed=id=>level.fixed.includes(id);
+const rating=()=>solutionSeen?0:Math.max(1,3-hintsUsed);
+function stars(n){return '<span class="star-on">'+'★'.repeat(n)+'</span><span class="star-off">'+'★'.repeat(3-n)+'</span>';}
+
+function save(){
+ data.active=level.id;
+ const old=data.levels[level.id]||{};
+ data.levels[level.id]={...old,states:copy(states),moves,elapsed,assisted,hintsUsed,solutionSeen,finished,completed:old.completed||finished};
+ try{localStorage.setItem(STORAGE,JSON.stringify(data));storageOK=true;}catch(e){storageOK=false;}
+ $('saveStatus').textContent=storageOK?'Progression sauvegardée sur cet appareil':'Sauvegarde locale indisponible';
+}
+function clock(){
+ const n=Date.now();if(!finished&&!document.hidden)elapsed+=Math.max(0,Math.min(5,(n-lastTick)/1000));
+ lastTick=n;const s=Math.floor(elapsed);$('time').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
+function load(id){
+ level=LEVELS.find(l=>l.id===id)||LEVELS[0]; const d=data.levels[level.id]||{};
+ states=Engine.initial(level); if(Array.isArray(d.states)&&d.states.length===level.pieces.length&&d.states.every((s,i)=>s.id===level.pieces[i].id&&Number.isInteger(s.r)&&s.r>=0&&s.r<4&&[0,1,2].includes(s.f)&&(s.f!==2||piece(s.id).neutral)&&(s.x===null||Number.isInteger(s.x)&&Number.isInteger(s.y)))&&!Engine.grid(level,d.states).error)states=copy(d.states);
+ for(const id of level.fixed){const s=level.solution.find(p=>p.id===id);Object.assign(get(id),s);}
+ moves=d.moves||0;elapsed=d.elapsed||0;hintsUsed=Number.isInteger(d.hintsUsed)?Math.max(0,d.hintsUsed):(d.assisted?2:0);solutionSeen=!!d.solutionSeen;assisted=hintsUsed>0||solutionSeen;finished=Engine.validate(level,states).won;selected=null;undoStack=[];showErrors=false;lastTick=Date.now();render();save();
+}
+function snapshot(){undoStack.push({states:copy(states),moves,finished});if(undoStack.length>80)undoStack.shift();}
+function edit(fn){
+ if(finished){say('Niveau terminé. Utilise Refaire pour rejouer.');return false;}
+ snapshot();fn();moves++;showErrors=false;render();save();return true;
+}
+function say(s,cls=''){$('status').textContent=s;$('status').className=cls;}
+function trace(m,c,lit=false){
+ if(!m)return '';
+ const color=COLORS[c]||'#fff',ends=[[50,0],[100,50],[50,100],[0,50]],degree=ends.filter((_,i)=>m&(1<<i)).length;
+ const path=ends.map(([x,y],i)=>m&(1<<i)?'M50 50 L'+x+' '+y:'').join(' ');
+ return '<svg class="trace" viewBox="0 0 100 100" aria-hidden="true"><path d="'+path+'" stroke="'+color+'" stroke-width="'+(lit?15:11)+'" stroke-linecap="round" fill="none" opacity="'+(lit?1:.86)+'"/>'+(degree===1?'<circle cx="50" cy="50" r="13" fill="'+color+'" stroke="#0c2028" stroke-width="3"/>':'<circle cx="50" cy="50" r="5.5" fill="'+color+'"/>')+'</svg>';
+}
+function mini(s,size=21){
+ const sh=Engine.shape(piece(s.id),s.r,s.f),w=Math.max(...sh.map(c=>c[0]))+1,h=Math.max(...sh.map(c=>c[1]))+1;
+ return '<div class="mini" style="--mw:'+w+';--mh:'+h+';--ms:'+size+'px">'+sh.map(([x,y,m,c])=>'<div class="mini-cell" style="grid-column:'+(x+1)+';grid-row:'+(y+1)+'">'+trace(m,c)+'</div>').join('')+'</div>';
+}
+function render(){
+ const v=Engine.validate(level,states), board=$('board'), tmap=new Map(level.terminals.map(t=>[Engine.key(t.x,t.y),t.c])), guide=Engine.grid(level,level.solution).g;
+ $('difficulty').textContent='NIVEAU '+level.id+' · '+level.difficulty;
+ $('levelName').textContent=level.name;
+ const completed=LEVELS.filter(l=>data.levels[l.id]?.completed).length;
+ $('completed').textContent=completed+' / '+LEVELS.length+' réussis';$('progressBar').style.width=100*completed/LEVELS.length+'%';
+ const total=LEVELS.reduce((n,l)=>n+(data.levels[l.id]?.bestStars||0),0);
+ $('totalStars').textContent='★ '+total+' / '+(LEVELS.length*3);
+ const current=rating(), legacy=finished&&data.levels[level.id]?.bestStars==null;
+ $('runStars').innerHTML=stars(legacy?0:current);$('ratingLabel').textContent=legacy?'Ancien résultat non noté':finished?(solutionSeen?'Solution affichée':current+' étoile'+(current>1?'s':'')+' obtenue'+(current>1?'s':'')):(solutionSeen?'Solution affichée':current+' étoile'+(current>1?'s':'')+' possible'+(current>1?'s':''));
+ $('hintCount').textContent=hintsUsed+' indice'+(hintsUsed>1?'s':'');
+ $('circuits').textContent=v.connected+'/'+level.terminals.length/2;$('placed').textContent=states.filter(s=>s.x!=null).length+'/'+states.length;$('moves').textContent=moves;
+ board.style.setProperty('--w',level.w);board.style.setProperty('--h',level.h);
+ let out='';
+ for(let y=0;y<level.h;y++)for(let x=0;x<level.w;x++){
+  const k=Engine.key(x,y),a=v.g.get(k);
+  let cls='cell '+(a?'has':'empty')+(a&&isFixed(a.id)?' fixed':'')+(a&&a.id===selected?' sel':'')+(v.lit.has(k)?' lit':'')+(showErrors&&v.bad.has(k)?' invalid':'');
+  let style='';
+
+  out+='<button type="button" class="'+cls+'" data-x="'+x+'" data-y="'+y+'" '+(a?'data-id="'+a.id+'" ':'')+'style="'+style+'" aria-label="Case '+(x+1)+', '+(y+1)+(a?', module '+(a.id+1):', libre')+'">'+(a?trace(a.m,a.c,v.lit.has(k)):'')+(a&&Engine.shape(piece(a.id),get(a.id).r,get(a.id).f)[0][0]+get(a.id).x===x&&Engine.shape(piece(a.id),get(a.id).r,get(a.id).f)[0][1]+get(a.id).y===y?'<span class="tile-number">'+(a.id+1)+'</span>':'')+(a&&isFixed(a.id)?'<span class="fixed-marker">▪</span>':'')+'</button>';
+ }
+ board.innerHTML=out;
+ const model=$('model');model.style.setProperty('--w',level.w);model.style.setProperty('--h',level.h);
+ let ref='';
+ for(let y=0;y<level.h;y++)for(let x=0;x<level.w;x++){
+  const k=Engine.key(x,y),g=guide.get(k),t=tmap.get(k),show=level.mode==='full'||(level.mode==='partial'&&g.m&&((x+2*y+level.id)%3===0));
+  const style=level.outline?['--gt','--gr','--gb','--gl'].map((p,i)=>{const [dx,dy]=[[0,-1],[1,0],[0,1],[-1,0]][i];return p+':'+(guide.get(Engine.key(x+dx,y+dy))?.id===g.id?'0':'1px');}).join(';'):'';
+  ref+='<div class="model-cell '+(level.outline?'guide':'')+'" style="'+style+'">'+(show?trace(g.m,g.c):'')+(t?'<i class="terminal" style="--color:'+COLORS[t]+'"></i>':'')+'</div>';
+ }
+ model.innerHTML=ref;
+ const descriptions={full:'Reconstitue exactement les tracés du modèle avec toutes tes pièces.',outline:'Respecte les contours des pièces et relie les bornes de même couleur.',partial:'Respecte les portions de circuit visibles et relie les bornes de même couleur.',terminals:'Relie toutes les paires de bornes de même couleur en remplissant entièrement le plateau.'};
+ $('challengeNote').textContent=descriptions[level.mode];
+ $('modelCaption').textContent=level.mode==='full'?(level.outline?'Tracés + contours':'Tracés complets'):level.mode==='outline'?'Contours + bornes':level.mode==='partial'?'Tracés partiels + bornes':'Bornes uniquement';
+ $('boardCount').textContent=states.filter(s=>s.x!=null).length+'/'+states.length+' pièces';
+
+ const available=states.filter(s=>s.x==null);$('remaining').textContent=available.length+' restant'+(available.length>1?'s':'');
+ $('tray').innerHTML=states.map(s=>s.x==null?'<button class="tray-piece '+(s.id===selected?'selected':'')+'" data-id="'+s.id+'" aria-label="Module '+(s.id+1)+'"><div class="mini-slot">'+mini(s,21)+'</div><small>M'+(s.id+1)+' · '+['A','B','N'][s.f]+'</small></button>':'<button class="tray-piece placed-slot" disabled aria-label="Module '+(s.id+1)+' placé"><div class="mini-slot"><span class="placed-tick">✓</span></div><small>M'+(s.id+1)+' · Placé</small></button>').join('');
+ const s=selected==null?null:get(selected);
+ $('selectedName').textContent=s?'Module '+(s.id+1)+' · '+['Face A','Face B','Face neutre'][s.f]:'Choisis un module';
+ $('preview').innerHTML=s?mini(s,21):'';
+ $('faceOptions').innerHTML=s?[0,1,...(piece(s.id).neutral?[2]:[])].map(f=>'<button type="button" class="face-option '+(s.f===f?'active':'')+'" data-face="'+f+'" '+(finished?'disabled':'')+'>'+mini({...s,f},17)+'<span>'+['Face A','Face B','Neutre'][f]+'</span></button>').join(''):'';
+
+ $('rotate').disabled=$('flip').disabled=!s||finished||isFixed(selected);
+ $('neutral').disabled=!s||finished||isFixed(selected)||!piece(selected).neutral;
+ $('remove').disabled=!s||s.x==null||finished||isFixed(selected);
+ $('undo').disabled=!undoStack.length;$('hint').disabled=$('solution').disabled=finished;
+ $('check').disabled=finished;
+ if(v.won&&!finished){finished=true;data.levels[level.id]={...data.levels[level.id],completed:true,bestStars:Math.max(data.levels[level.id]?.bestStars||0,rating())};if(!assisted){const d=data.levels[level.id];d.best=d.best==null?elapsed:Math.min(d.best,elapsed);}save();render();victory();return;}
+ if(finished)say('Tous les circuits sont alimentés !','good');
+ else if(showErrors)say(v.bad.size?'Les cases en rouge ne respectent pas les connexions ou le modèle.':v.full?'Vérifie les circuits restants.':'Aucune erreur détectée sur les connexions présentes.',v.bad.size?'error':'good');
+ else if(s)say('Module '+(s.id+1)+' sélectionné. Choisis sa position ou modifie sa face.');
+ else say('Place tes pièces pour reproduire le modèle à gauche.');
+}
+function select(id){if(finished||isFixed(id))return;selected=id;showErrors=false;render();}
+function anchor(id,r,f,x,y){const a=Engine.shape(piece(id),r,f)[0];return {x:x-a[0],y:y-a[1]};}
+function place(id,x,y,offset=null){
+ if(finished||isFixed(id))return;
+ const s=get(id),a=offset?{x:x-offset[0],y:y-offset[1]}:anchor(id,s.r,s.f,x,y),next={...s,...a};
+ if(!Engine.canPlace(level,states,next)){say('Placement impossible : le module dépasse ou chevauche un autre module.','error');return;}
+ selected=id;edit(()=>Object.assign(s,next));
+}
+function change(kind){
+ if(selected==null||isFixed(selected)||finished)return;
+ const s=get(selected),n={...s};
+ if(kind==='r')n.r=(n.r+1)%4;
+ if(kind==='f')n.f=n.f===0?1:0;
+ if(kind==='n'){if(!piece(s.id).neutral)return;n.f=n.f===2?0:2;}
+ edit(()=>{if(n.x!=null&&!Engine.canPlace(level,states,n)){n.x=n.y=null;}Object.assign(s,n);});
+}
+function hint(){
+ if(finished)return;
+ const target=level.solution.find(a=>!isFixed(a.id)&&JSON.stringify(get(a.id))!==JSON.stringify(a)&&!(get(a.id).x===a.x&&get(a.id).y===a.y&&get(a.id).r===a.r&&get(a.id).f===a.f));
+ if(!target){say('Tous les modules correspondent déjà à la solution.');return;}
+ edit(()=>{hintsUsed++;assisted=true;const covers=new Set(Engine.shape(piece(target.id),target.r,target.f).map(([x,y])=>Engine.key(x+target.x,y+target.y)));
+ for(const s of states)if(s.id!==target.id&&s.x!=null&&!isFixed(s.id)&&Engine.shape(piece(s.id),s.r,s.f).some(([x,y])=>covers.has(Engine.key(x+s.x,y+s.y))))s.x=s.y=null;
+ Object.assign(get(target.id),target);selected=target.id;});
+ if(!finished)say('Un module a été placé dans une position correcte.','good');
+}
+function modal(html){$('modalContent').innerHTML=html;if(!$('modal').open)$('modal').showModal();}
+function close(){$('modal').close();}
+function levels(){
+ modal('<h2>Choisir un niveau</h2><div class="level-list">'+LEVELS.map(l=>'<button class="secondary level-btn '+(l.id===level.id?'current':'')+'" data-level="'+l.id+'">'+(data.levels[l.id]?.completed?'✓ ':'')+l.id+' · '+l.name+'<small>'+l.difficulty+' · '+l.w+' × '+l.h+'</small><div class="level-stars" aria-label="'+(data.levels[l.id]?.bestStars||0)+' étoiles">'+stars(data.levels[l.id]?.bestStars||0)+'</div></button>').join('')+'</div>');
+}
+function victory(){
+ modal('<div class="eyebrow">'+(assisted?'AVEC AIDE':'NIVEAU VALIDÉ')+'</div><h2>Bien joué ! ⚡</h2><div class="victory-stars" aria-label="'+rating()+' étoiles">'+stars(rating())+'</div><p>'+(solutionSeen?'Solution affichée : aucune étoile.':hintsUsed+' indice'+(hintsUsed>1?'s':'')+' utilisé'+(hintsUsed>1?'s':''))+'</p><p>Le réseau est entièrement connecté. '+moves+' coups · '+$('time').textContent+'.</p><div class="modal-actions"><button class="secondary" data-action="levels">Niveaux</button>'+(level.id<LEVELS.length?'<button class="primary" data-level="'+(level.id+1)+'">Suivant</button>':'<button class="primary" data-action="close">Terminer</button>')+'</div>');
+}
+$('modalContent').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.level){close();load(+b.dataset.level);return;}switch(b.dataset.action){case'levels':levels();break;case'close':close();break;case'reset':close();states=Engine.initial(level);moves=elapsed=hintsUsed=0;solutionSeen=assisted=finished=false;selected=null;undoStack=[];showErrors=false;lastTick=Date.now();render();save();break;case'givehint':close();hint();break;case'solve':close();edit(()=>{states=copy(level.solution);assisted=true;solutionSeen=true;selected=null;});break;}});
+$('closeDialog').onclick=close;$('openLevels').onclick=levels;
+$('help').onclick=()=>modal('<h2>Comment jouer</h2><p>Le modèle à gauche est le défi. Le plateau de droite est vide au départ. Utilise toutes les pièces de ta réserve pour reproduire les indices du modèle. Chaque couleur doit relier exactement ses deux bornes, sans fuite ni boucle isolée.</p><ul><li>Choisis un module, puis touche une case libre. Le premier carré du module (en haut, à gauche parmi les carrés de la première rangée) se place sur la case touchée.</li><li>Tu peux aussi glisser un module. Sur le plateau, saisis directement le carré que tu veux déplacer.</li><li>Tourne le module ou passe de la face A à la face B : la face B est miroir et change les canaux.</li><li>Les modules droits peuvent être désactivés avec Neutre.</li><li>Les pistes reliées s’illuminent. Tu peux reprendre n’importe quelle pièce placée.</li><li>Vérifier montre les erreurs ; Indice place un module selon la solution enregistrée. Sans indice : 3 étoiles ; 1 indice : 2 ; 2 ou plus : 1. Afficher la solution ne donne aucune étoile. Annuler un déplacement ne récupère pas les indices déjà utilisés.</li></ul><p>Selon le niveau, le modèle indique des tracés complets, des contours, des portions de circuit ou seulement les bornes. Le plateau de jeu ne contient aucune pièce ni indice au départ.</p>');
+$('faceOptions').addEventListener('click',e=>{const b=e.target.closest('[data-face]');if(!b||selected==null||finished)return;const s=get(selected),f=+b.dataset.face;if(f===s.f)return;edit(()=>{const n={...s,f};if(n.x!=null&&!Engine.canPlace(level,states,n))n.x=n.y=null;Object.assign(s,n);});});
+$('rotate').onclick=()=>change('r');$('flip').onclick=()=>change('f');$('neutral').onclick=()=>change('n');
+$('remove').onclick=()=>{if(selected!=null&&!isFixed(selected)&&get(selected).x!=null)edit(()=>{get(selected).x=get(selected).y=null;});};
+$('undo').onclick=()=>{if(!undoStack.length)return;const s=undoStack.pop();states=s.states;moves=s.moves;finished=s.finished;showErrors=false;render();save();};
+$('check').onclick=()=>{showErrors=true;render();};
+$('replay').onclick=()=>modal('<h2>Recommencer ?</h2><p>La partie actuelle sera effacée. Les niveaux déjà réussis restent enregistrés.</p><div class="modal-actions"><button class="secondary" data-action="close">Annuler</button><button class="primary" data-action="reset">Recommencer</button></div>');
+$('solution').onclick=()=>modal('<h2>Afficher la solution ?</h2><p>Tous les modules seront placés. Ce niveau sera marqué comme terminé avec aide, sans étoile ni record personnel.</p><div class="modal-actions"><button class="secondary" data-action="close">Annuler</button><button class="primary" data-action="solve">Afficher</button></div>');
+$('hint').onclick=()=>modal('<h2>Utiliser un indice ?</h2><p>Un module sera placé correctement. '+(solutionSeen?'La solution a déjà été affichée : aucune étoile pour cette partie.':rating()>1?'Il restera '+(rating()-1)+' étoile'+(rating()-1>1?'s':'')+' possible'+(rating()-1>1?'s':'')+'.':'Tu garderas une étoile possible.')+'</p><div class="modal-actions"><button class="secondary" data-action="close">Annuler</button><button class="primary" data-action="givehint">Utiliser l’indice</button></div>');
+$('tray').addEventListener('click',e=>{if(suppressClick)return;const b=e.target.closest('[data-id]');if(b)select(+b.dataset.id);});
+$('board').addEventListener('click',e=>{if(suppressClick)return;const b=e.target.closest('.cell');if(!b)return;if(b.dataset.id!=null){const id=+b.dataset.id;if(isFixed(id)){say('Ce module est fixé.');return;}select(id);}else if(selected!=null)place(selected,+b.dataset.x,+b.dataset.y);else say('Choisis d’abord un module disponible.');});
+function down(e){
+ if(finished||e.button!==0)return;const b=e.target.closest('[data-id]');if(!b)return;
+ const id=+b.dataset.id;if(isFixed(id))return;
+ const s=get(id),sh=Engine.shape(piece(id),s.r,s.f);
+ drag={id,px:e.clientX,py:e.clientY,offset:b.classList.contains('cell')?[+b.dataset.x-s.x,+b.dataset.y-s.y]:sh[0].slice(0,2),started:false,pid:e.pointerId};
+}
+$('tray').addEventListener('pointerdown',down);$('board').addEventListener('pointerdown',down);
+function clearPreview(){document.querySelectorAll('.preview-ok,.preview-no').forEach(el=>el.classList.remove('preview-ok','preview-no'));}
+function hit(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('#board .cell');}
+window.addEventListener('pointermove',e=>{
+ if(!drag||drag.pid!==e.pointerId)return;if(!drag.started&&Math.hypot(e.clientX-drag.px,e.clientY-drag.py)<7)return;
+ if(!drag.started){drag.started=true;selected=drag.id;document.querySelectorAll('.tray-piece.selected,.cell.sel').forEach(el=>el.classList.remove('selected','sel'));document.querySelectorAll('[data-id="'+drag.id+'"]').forEach(el=>el.classList.add(el.classList.contains('cell')?'sel':'selected'));$('dragGhost').innerHTML=mini(get(drag.id),25);$('dragGhost').hidden=false;}
+ e.preventDefault();$('dragGhost').style.left=(e.clientX+10)+'px';$('dragGhost').style.top=(e.clientY+10)+'px';clearPreview();const b=hit(e);if(!b)return;
+ const s=get(drag.id),x=+b.dataset.x-drag.offset[0],y=+b.dataset.y-drag.offset[1],ok=Engine.canPlace(level,states,{...s,x,y});
+ for(const [dx,dy] of Engine.shape(piece(s.id),s.r,s.f)){const c=$('board').querySelector('[data-x="'+(x+dx)+'"][data-y="'+(y+dy)+'"]');if(c)c.classList.add(ok?'preview-ok':'preview-no');}
+ },{passive:false});
+function endDrag(e,cancel=false){
+ if(!drag||drag.pid!==e.pointerId)return;const d=drag;drag=null;if(!d.started)return;
+ $('dragGhost').hidden=true;clearPreview();suppressClick=true;setTimeout(()=>suppressClick=false,120);
+ if(cancel){render();return;}const target=document.elementFromPoint(e.clientX,e.clientY),b=target?.closest('#board .cell');if(b){render();place(d.id,+b.dataset.x,+b.dataset.y,d.offset);}
+ else if(target?.closest('#tray')&&get(d.id).x!=null)edit(()=>{get(d.id).x=get(d.id).y=null;});else render();
+}
+window.addEventListener('pointerup',e=>endDrag(e));window.addEventListener('pointercancel',e=>endDrag(e,true));
+window.addEventListener('keydown',e=>{if($('modal').open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key.toLowerCase()==='r')change('r');if(e.key.toLowerCase()==='f')change('f');if(e.key.toLowerCase()==='n')change('n');if(e.key==='Escape'){selected=null;render();}});
+setInterval(clock,1000);setInterval(()=>{if(!finished)save();},5000);document.addEventListener('visibilitychange',()=>{lastTick=Date.now();save();});window.addEventListener('pagehide',save);
+load(data.active);clock();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
