@@ -1,46 +1,41 @@
-CIRCUIT MASTER – V1.2 / Digital Tools BB
+CIRCUIT MASTER – V1.3 / Digital Tools BB
 
-Mise à jour GitHub : décompresser l'archive et importer les fichiers à la racine
-du dépôt existant, sans supprimer les autres fichiers. Commit, puis attendre
-GitHub Pages. Fermer et rouvrir l'application sur iPhone avec Internet.
-Vérifier le numéro 1.2. Ne pas supprimer l'application ni effacer Safari.
+MISE À JOUR
+Extraire cette archive, importer tous ses fichiers à la racine du dépôt
+circuit-master existant (Add file > Upload files), puis Commit changes.
+Attendre GitHub Pages et fermer/rouvrir l'application sur iPhone avec Internet.
+Vérifier V1.3. Ne pas supprimer l'application ni effacer les données Safari.
 
-Deux modes indépendants accessibles dans Niveaux :
-- Multicolore : 10 défis originaux, 30 étoiles.
-- Monochrome : 10 défis originaux, 30 étoiles.
-- Anciens défis : 8 niveaux V1 conservés, progression comprise.
-Les 20 nouveaux niveaux ont exactement une solution selon le solveur exhaustif.
-Les symétries d'une même pièce donnant exactement le même état sont dédupliquées.
-Les anciens défis ne bénéficient pas de cette certification et conservent leurs
-anciennes faces pour préserver les parties enregistrées.
-Le classement de difficulté est indicatif, à confirmer en jouant.
+100 défis de campagne : 50 multicolores et 50 monochromes, 300 étoiles.
+10 défis à chaque difficulté (initiation, facile, intermédiaire, difficile, expert).
+8 anciens défis supplémentaires, conservés à part.
+Les 20 défis V1.2 et leurs ID sont conservés : certains changent de numéro
+affiché pour s'intégrer dans les 5 paliers. La sauvegarde reste compatible.
+Chaque défi des campagnes a une solution unique selon le solveur exhaustif,
+avec déduplication des rotations de pièces qui produisent le même état.
+Les 8 défis historiques ne sont pas certifiés uniques.
+Difficulté indicative à confirmer par les joueurs.
 
-Chaque mode comporte 2 niveaux par difficulté : initiation, facile,
-intermédiaire, difficile, expert. Les pièces peuvent varier d'un niveau à l'autre.
-Il faut toutes les utiliser, remplir le plateau, relier les bornes par paires
-sans fuite ni boucle isolée et respecter les indices du modèle.
-En multicolore, les bornes de même couleur doivent être reliées.
-En monochrome, aucune paire n'est imposée par une couleur cachée.
-Les nouvelles pièces ont deux faces distinctes avec des tracés différents
-(après déduplication des rotations), une face neutre est parfois disponible.
-Aucune piste des nouveaux défis ne porte une couleur absente de leur modèle.
+Accueil : touche l'éclair pour y revenir et reprendre ta partie.
+Les campagnes et les paliers sont accessibles librement, sans verrouillage.
+Choisis une pièce, retouche-la dans la réserve pour tourner, ou utilise Tourner.
+Le raccourci A/B change la face active. Neutre reste disponible selon la pièce.
+Place par glisser-déposer ou en touchant une case. Glisse une pièce du plateau
+vers la réserve pour la retirer, ou utilise le bouton Retirer.
+Agrandir permet d'examiner les faces ou le modèle.
+Toutes les pièces doivent être utilisées et le plateau rempli. Aucun circuit
+ouvert ni boucle isolée. Respecte les indices du modèle. En monochrome,
+les paires ne sont pas imposées par une couleur cachée.
+3 étoiles sans indice, 2 avec un indice, 1 avec 2 ou plus, 0 solution affichée.
+Le meilleur score est conservé. Annuler ne rembourse pas les indices.
+Le chronomètre est suspendu à l'accueil et pendant les dialogues.
+Aucun défilement prévu pendant le jeu en portrait ; tests réels iPhone à faire.
 
-Sur mobile : réserve agrandie avec taille automatique des dessins, bouton
-Agrandir pour examiner les faces du module actif, modèle zoomable, plateau
-dimensionné explicitement, commandes fixes, écran portrait sans défilement conçu
-pour l'iPhone. Test physique Safari encore nécessaire.
-
-Étoiles : 3 sans indice, 2 avec un indice, 1 avec 2 ou plus, 0 solution affichée.
-Le meilleur score est conservé. Refaire remet les compteurs de la tentative à zéro.
-Les indices consommés ne sont pas remboursés par Annuler.
-Conservation de la sauvegarde locale (clé identique à V1.1).
-
-Développement :
-- node test-engine.cjs (tous les niveaux)
-- node test-app.cjs (logique d'interface, sauvegardes et dimensions)
-- node test-unique.cjs (unicité exhaustive des 20 nouveaux niveaux)
-- verification.json : mesures de la recherche (pas un temps de résolution humain).
-- python generate_v12.py puis node select-levels.cjs : régénérer les candidats,
-  filtrer les niveaux uniques et sélectionner une progression.
-- generate.py et legacy-levels.js sont les sources historiques utilisées.
-Ne pas lancer generate.py seul pour reconstruire une version V1.2.
+DÉVELOPPEMENT
+node test-engine.cjs : validation des 108 défis
+node test-app.cjs : logique UI, sauvegarde, étoiles, placement, dimensions
+node test-unique.cjs : unicité des 100 défis de campagne
+verification.json : mesures de recherche pour les 80 ajouts.
+python generate_v13.py puis node select_v13.cjs : régénérer les ajouts
+à partir de levels_v12.js. generate_v12.py et generate.py sont des dépendances.
+Ne pas lancer generate.py seul pour reconstruire le jeu.

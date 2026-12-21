@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),E=require('./engine.js'),{solve}=require('./solver.cjs');
 const L=vm.runInNewContext(fs.readFileSync(__dirname+'/levels.js','utf8')+'\nLEVELS');
-assert.equal(L.filter(l=>l.campaign==='color').length,10);assert.equal(L.filter(l=>l.campaign==='mono').length,10);
+assert.equal(L.filter(l=>l.campaign==='color').length,50);assert.equal(L.filter(l=>l.campaign==='mono').length,50);
 for(const l of L.filter(l=>l.campaign)){
  assert(E.validate(l,l.solution).won);
  const allowed=new Set(l.terminals.map(t=>t.c));if(l.campaign==='mono')assert.equal(allowed.size,1);
