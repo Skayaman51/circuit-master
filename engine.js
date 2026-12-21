@@ -4,7 +4,8 @@ const Engine = (() => {
  const key=(x,y)=>x+','+y;
  function shape(piece,r=0,f=0){
   let a=piece.cells.map(c=>c.slice());
-  if(f===1) a=a.map(([x,y,m,c])=>[-x,y,(m&5)|((m&2)<<2)|((m&8)>>2),c?(c%2?c+1:c-1):0]);
+  if(f===1&&piece.back) a=piece.back.map(c=>c.slice());
+  else if(f===1) a=a.map(([x,y,m,c])=>[-x,y,(m&5)|((m&2)<<2)|((m&8)>>2),c?(c%2?c+1:c-1):0]);
   if(f===2)a=a.map(([x,y])=>[x,y,0,0]);
   for(let i=0;i<r;i++)a=a.map(([x,y,m,c])=>[-y,x,((m<<1)&15)|(m>>3),c]);
   let mx=Math.min(...a.map(c=>c[0])),my=Math.min(...a.map(c=>c[1]));

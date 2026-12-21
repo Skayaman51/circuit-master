@@ -8,7 +8,7 @@ function context(){
  return s=>vm.runInContext(s,ctx);
 }
 let run=context();
-assert.equal(run('level.id'),1);assert.equal(run('states.filter(s=>s.x!=null).length'),0);assert.equal(run('level.pieces.length'),run('states.filter(s=>s.x==null).length'));assert.equal(($('model').innerHTML.match(/model-cell/g)||[]).length,16);assert.equal(($('board').innerHTML.match(/class="cell empty/g)||[]).length,16);
+assert.equal(run('level.id'),101);run('load(1)');assert.equal(run('level.id'),1);assert.equal(run('states.filter(s=>s.x!=null).length'),0);assert.equal(run('level.pieces.length'),run('states.filter(s=>s.x==null).length'));assert.equal(($('model').innerHTML.match(/model-cell/g)||[]).length,16);assert.equal(($('board').innerHTML.match(/class="cell empty/g)||[]).length,16);
 run('select(states.find(s=>s.x==null).id);change("r");change("f")');
 assert.equal(run('moves'),2);$('undo').onclick();assert.equal(run('moves'),1);
 run('load(2);hint()');assert.equal(run('assisted'),true);assert.equal(run('moves'),1);
@@ -50,3 +50,17 @@ for(let id=1;id<=8;id++){
 }
 run('load(1)');$('zoomModel').onclick();assert.match($('modalContent').innerHTML,/zoom-grid/);assert.match($('modalContent').innerHTML,/Revenir au jeu/);
 console.log('OK layout sizing: 32 board/bounds combinations and model zoom');
+for(const id of [...Array.from({length:10},(_,i)=>101+i),...Array.from({length:10},(_,i)=>201+i)]){
+ run('load('+id+')');action('reset');
+ assert.equal(run('states.filter(s=>s.x!=null).length'),0);
+ assert.equal(run('groupLevels(campaign(level)).length'),10);
+ run('select(states[0].id)');$('inspectPiece').onclick();assert.match($('modalContent').innerHTML,/data-inspect-face/);action('close');
+ solveManually();assert.equal(run('finished'),true);assert.equal(run('data.levels['+id+'].bestStars'),3);
+ assert.equal(run('nextLevel()?.id'),id%100===10?undefined:id+1);
+ for(const [w,h] of [[214,185],[270,260],[305,410],[205,150]])assert.equal(run('(()=>{const s=fittedGrid(level.w,level.h,'+w+','+h+');return s.width<='+w+'&&s.height<='+h+'&&s.width/level.w===s.height/level.h})()'),true);
+}
+run('load(110);levels("mono")');assert.match($('modalContent').innerHTML,/data-level="201"/);assert.doesNotMatch($('modalContent').innerHTML,/data-level="101"/);
+assert.equal(run('data.levels[1].bestStars'),3);run('save()');run=context();assert.equal(run('level.id'),110);assert.equal(run('data.levels[210].bestStars'),3);
+assert.equal(run('previewCell(2,2,55,50)'),24);assert.equal(run('previewCell(4,1,55,50)'),13);
+console.log('OK 20 new levels, mode selection, independent progression, archive persistence, next-level routing and preview sizing');
+

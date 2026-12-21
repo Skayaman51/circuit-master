@@ -1,0 +1,182 @@
+[
+  {
+    "id": 101,
+    "campaign": "color",
+    "tier": 0,
+    "pieces": 3,
+    "nodes": 4,
+    "deadEnds": 0,
+    "branches": 0
+  },
+  {
+    "id": 102,
+    "campaign": "color",
+    "tier": 0,
+    "pieces": 3,
+    "nodes": 4,
+    "deadEnds": 0,
+    "branches": 0
+  },
+  {
+    "id": 103,
+    "campaign": "color",
+    "tier": 1,
+    "pieces": 5,
+    "nodes": 6,
+    "deadEnds": 0,
+    "branches": 0
+  },
+  {
+    "id": 104,
+    "campaign": "color",
+    "tier": 1,
+    "pieces": 5,
+    "nodes": 6,
+    "deadEnds": 0,
+    "branches": 0
+  },
+  {
+    "id": 105,
+    "campaign": "color",
+    "tier": 2,
+    "pieces": 8,
+    "nodes": 10,
+    "deadEnds": 1,
+    "branches": 1
+  },
+  {
+    "id": 106,
+    "campaign": "color",
+    "tier": 2,
+    "pieces": 7,
+    "nodes": 8,
+    "deadEnds": 0,
+    "branches": 0
+  },
+  {
+    "id": 107,
+    "campaign": "color",
+    "tier": 3,
+    "pieces": 7,
+    "nodes": 11,
+    "deadEnds": 2,
+    "branches": 2
+  },
+  {
+    "id": 108,
+    "campaign": "color",
+    "tier": 3,
+    "pieces": 9,
+    "nodes": 11,
+    "deadEnds": 1,
+    "branches": 1
+  },
+  {
+    "id": 109,
+    "campaign": "color",
+    "tier": 4,
+    "pieces": 11,
+    "nodes": 51,
+    "deadEnds": 19,
+    "branches": 9
+  },
+  {
+    "id": 110,
+    "campaign": "color",
+    "tier": 4,
+    "pieces": 11,
+    "nodes": 65,
+    "deadEnds": 30,
+    "branches": 16
+  },
+  {
+    "id": 201,
+    "campaign": "mono",
+    "tier": 0,
+    "pieces": 3,
+    "nodes": 4,
+    "deadEnds": 0,
+    "branches": 0
+  },
+  {
+    "id": 202,
+    "campaign": "mono",
+    "tier": 0,
+    "pieces": 3,
+    "nodes": 4,
+    "deadEnds": 0,
+    "branches": 0
+  },
+  {
+    "id": 203,
+    "campaign": "mono",
+    "tier": 1,
+    "pieces": 5,
+    "nodes": 6,
+    "deadEnds": 0,
+    "branches": 0
+  },
+  {
+    "id": 204,
+    "campaign": "mono",
+    "tier": 1,
+    "pieces": 5,
+    "nodes": 6,
+    "deadEnds": 0,
+    "branches": 0
+  },
+  {
+    "id": 205,
+    "campaign": "mono",
+    "tier": 2,
+    "pieces": 7,
+    "nodes": 13,
+    "deadEnds": 3,
+    "branches": 3
+  },
+  {
+    "id": 206,
+    "campaign": "mono",
+    "tier": 2,
+    "pieces": 7,
+    "nodes": 12,
+    "deadEnds": 1,
+    "branches": 1
+  },
+  {
+    "id": 207,
+    "campaign": "mono",
+    "tier": 3,
+    "pieces": 8,
+    "nodes": 37,
+    "deadEnds": 12,
+    "branches": 10
+  },
+  {
+    "id": 208,
+    "campaign": "mono",
+    "tier": 3,
+    "pieces": 8,
+    "nodes": 37,
+    "deadEnds": 8,
+    "branches": 4
+  },
+  {
+    "id": 209,
+    "campaign": "mono",
+    "tier": 4,
+    "pieces": 10,
+    "nodes": 470,
+    "deadEnds": 184,
+    "branches": 109
+  },
+  {
+    "id": 210,
+    "campaign": "mono",
+    "tier": 4,
+    "pieces": 11,
+    "nodes": 1935,
+    "deadEnds": 824,
+    "branches": 416
+  }
+]

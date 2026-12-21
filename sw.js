@@ -1,5 +1,5 @@
-const CACHE='circuit-master-v1.1-mobile';
-const ASSETS=['./','./index.html','./style.css?v=1.1','./levels.js','./engine.js','./app.js?v=1.1','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='circuit-master-v1.2-modes';
+const ASSETS=['./','./index.html','./style.css?v=1.2','./levels.js?v=1.2','./engine.js?v=1.2','./app.js?v=1.2','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('circuit-master-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{

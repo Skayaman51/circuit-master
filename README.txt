@@ -1,38 +1,46 @@
-CIRCUIT MASTER – V1.1 / Digital Tools BB
+CIRCUIT MASTER – V1.2 / Digital Tools BB
 
-Installation GitHub Pages
-1. Créer un dépôt GitHub (par ex. circuit-master).
-2. Extraire cette archive et placer index.html, style.css, app.js, engine.js,
-   levels.js, manifest.webmanifest, sw.js et les deux icônes PNG à la racine.
-3. Dans Settings > Pages, choisir Deploy from a branch, main, / (root).
-4. Ouvrir le lien GitHub Pages en HTTPS sur Safari iPhone. Partager > Sur l’écran d’accueil.
-5. Ouvrir l’app une première fois avec Internet pour mettre les fichiers en cache.
-   La sauvegarde reste locale au navigateur/appareil ; pas de synchronisation.
+Mise à jour GitHub : décompresser l'archive et importer les fichiers à la racine
+du dépôt existant, sans supprimer les autres fichiers. Commit, puis attendre
+GitHub Pages. Fermer et rouvrir l'application sur iPhone avec Internet.
+Vérifier le numéro 1.2. Ne pas supprimer l'application ni effacer Safari.
 
-Jeu : choisir un module puis toucher une case libre ; on peut aussi le glisser.
-Tourner (R), retourner (F), désactiver les modules droits (N), retirer ou annuler.
-La face B inverse la géométrie et les couleurs par paires (vert/orange, bleu/rose).
-Remplir le plateau et connecter exactement les deux bornes de chaque canal.
-Le plateau est toujours vide au début. Le modèle séparé décrit les tracés complets, contours, tracés partiels ou bornes à reproduire selon le niveau. Les pièces peuvent être placées ou retirées librement. La sélection montre les faces disponibles.
-Les niveaux sont originaux, au nombre de huit. Tous ont une solution vérifiée.
-L'unicité de solution et le classement de difficulté ne sont pas certifiés.
+Deux modes indépendants accessibles dans Niveaux :
+- Multicolore : 10 défis originaux, 30 étoiles.
+- Monochrome : 10 défis originaux, 30 étoiles.
+- Anciens défis : 8 niveaux V1 conservés, progression comprise.
+Les 20 nouveaux niveaux ont exactement une solution selon le solveur exhaustif.
+Les symétries d'une même pièce donnant exactement le même état sont dédupliquées.
+Les anciens défis ne bénéficient pas de cette certification et conservent leurs
+anciennes faces pour préserver les parties enregistrées.
+Le classement de difficulté est indicatif, à confirmer en jouant.
 
-Sources : index.html / style.css / app.js / engine.js / levels.js.
-Générateur reproductible : python generate.py (Python 3).
-Tests de logique : node test-engine.cjs ; node test-app.cjs.
-Les tests ne substituent pas un test tactile Safari réel.
+Chaque mode comporte 2 niveaux par difficulté : initiation, facile,
+intermédiaire, difficile, expert. Les pièces peuvent varier d'un niveau à l'autre.
+Il faut toutes les utiliser, remplir le plateau, relier les bornes par paires
+sans fuite ni boucle isolée et respecter les indices du modèle.
+En multicolore, les bornes de même couleur doivent être reliées.
+En monochrome, aucune paire n'est imposée par une couleur cachée.
+Les nouvelles pièces ont deux faces distinctes avec des tracés différents
+(après déduplication des rotations), une face neutre est parfois disponible.
+Aucune piste des nouveaux défis ne porte une couleur absente de leur modèle.
 
-Étoiles : 3 sans indice, 2 avec un indice, 1 avec deux indices ou plus.
-La solution complète donne 0 étoile. Le meilleur score est conservé par niveau.
-Les indices consommés ne sont pas remboursés par Annuler. Refaire réinitialise la tentative.
-Les anciens scores V2 dont le nombre d'indices est inconnu ne reçoivent pas de note rétroactive.
-Les emplacements de réserve et les aperçus ont une taille fixe pour éviter les décalages.
+Sur mobile : réserve agrandie avec taille automatique des dessins, bouton
+Agrandir pour examiner les faces du module actif, modèle zoomable, plateau
+dimensionné explicitement, commandes fixes, écran portrait sans défilement conçu
+pour l'iPhone. Test physique Safari encore nécessaire.
 
-V1.1 : interface mobile portrait sans défilement, plateau dimensionné en pixels,
-modèle agrandissable, réserve compacte et capture du pointeur tactile.
-Sauvegarde V1 conservée (même clé de stockage).
-Mise à jour : remplacer les fichiers du ZIP dans le dépôt existant, puis attendre
-GitHub Pages. Fermer puis rouvrir l’application iPhone après la publication.
-La version 1.1 apparaît à côté du titre en portrait. Ne pas supprimer l’app ou
-effacer les données Safari pour actualiser : cela peut effacer la progression.
-Les tests de dimensions sont algorithmiques, le test Safari sur iPhone reste nécessaire.
+Étoiles : 3 sans indice, 2 avec un indice, 1 avec 2 ou plus, 0 solution affichée.
+Le meilleur score est conservé. Refaire remet les compteurs de la tentative à zéro.
+Les indices consommés ne sont pas remboursés par Annuler.
+Conservation de la sauvegarde locale (clé identique à V1.1).
+
+Développement :
+- node test-engine.cjs (tous les niveaux)
+- node test-app.cjs (logique d'interface, sauvegardes et dimensions)
+- node test-unique.cjs (unicité exhaustive des 20 nouveaux niveaux)
+- verification.json : mesures de la recherche (pas un temps de résolution humain).
+- python generate_v12.py puis node select-levels.cjs : régénérer les candidats,
+  filtrer les niveaux uniques et sélectionner une progression.
+- generate.py et legacy-levels.js sont les sources historiques utilisées.
+Ne pas lancer generate.py seul pour reconstruire une version V1.2.
