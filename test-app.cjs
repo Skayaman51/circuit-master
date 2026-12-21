@@ -40,3 +40,13 @@ action('reset');solveManually();assert.equal(run('data.levels[1].bestStars'),3);
 run('load(2)');action('reset');action('solve');assert.equal(run('rating()'),0);assert.equal(run('data.levels[2].bestStars'),0);
 $('undo').onclick();assert.equal(run('rating()'),0);
 console.log('OK stars: 3/2/1/0, hint confirmation, irreversible hint cost, persistent hints, fixed tray slots, and best score unchanged by worse replay');
+
+// Mobile sizing: explicit square cells, bounded by the viewport's measured board wrapper.
+for(let id=1;id<=8;id++){
+ run('load('+id+')');
+ for(const [w,h] of [[214,185],[270,260],[305,410],[205,150]]){
+  assert.equal(run('(()=>{const s=fittedGrid(level.w,level.h,'+w+','+h+');return s.width<='+w+'&&s.height<='+h+'&&s.width/level.w===s.height/level.h&&s.width>0&&s.height>0})()'),true);
+ }
+}
+run('load(1)');$('zoomModel').onclick();assert.match($('modalContent').innerHTML,/zoom-grid/);assert.match($('modalContent').innerHTML,/Revenir au jeu/);
+console.log('OK layout sizing: 32 board/bounds combinations and model zoom');

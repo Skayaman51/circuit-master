@@ -10,6 +10,29 @@ const copy=o=>JSON.parse(JSON.stringify(o));
 const get=id=>states.find(s=>s.id===id);
 const piece=id=>level.pieces.find(p=>p.id===id);
 const isFixed=id=>level.fixed.includes(id);
+const MOBILE_QUERY='(max-width:850px) and (orientation:portrait)';
+function fittedGrid(w,h,maxW,maxH=Infinity){
+ const cell=Math.floor(Math.min(maxW/w,maxH/h));
+ return {width:Math.max(1,cell)*w,height:Math.max(1,cell)*h};
+}
+function innerSize(el){
+ const css=window.getComputedStyle(el);
+ return {width:el.clientWidth-parseFloat(css.paddingLeft||0)-parseFloat(css.paddingRight||0),height:el.clientHeight-parseFloat(css.paddingTop||0)-parseFloat(css.paddingBottom||0)};
+}
+function fitBoards(){
+ if(typeof window.getComputedStyle!=='function')return;
+ const board=$('board'),model=$('model'),wrap=board.parentElement,mwrap=model.parentElement;
+ const b=innerSize(wrap),m=innerSize(mwrap),mobile=window.matchMedia(MOBILE_QUERY).matches;
+ if(b.width>0){
+  const size=fittedGrid(level.w,level.h,b.width,mobile?Math.max(1,b.height):Infinity);
+  board.style.setProperty('--grid-width',size.width+'px');board.style.setProperty('--grid-height',size.height+'px');
+ }
+ if(m.width>0){const size=fittedGrid(level.w,level.h,m.width);model.style.setProperty('--grid-width',size.width+'px');model.style.setProperty('--grid-height',size.height+'px');}
+}
+function scheduleFit(){
+ fitBoards();if(typeof window.requestAnimationFrame==='function')window.requestAnimationFrame(fitBoards);
+}
+
 const rating=()=>solutionSeen?0:Math.max(1,3-hintsUsed);
 function stars(n){return '<span class="star-on">'+'★'.repeat(n)+'</span><span class="star-off">'+'★'.repeat(3-n)+'</span>';}
 
@@ -92,7 +115,7 @@ function render(){
  $('neutral').disabled=!s||finished||isFixed(selected)||!piece(selected).neutral;
  $('remove').disabled=!s||s.x==null||finished||isFixed(selected);
  $('undo').disabled=!undoStack.length;$('hint').disabled=$('solution').disabled=finished;
- $('check').disabled=finished;
+ $('check').disabled=finished; scheduleFit();
  if(v.won&&!finished){finished=true;data.levels[level.id]={...data.levels[level.id],completed:true,bestStars:Math.max(data.levels[level.id]?.bestStars||0,rating())};if(!assisted){const d=data.levels[level.id];d.best=d.best==null?elapsed:Math.min(d.best,elapsed);}save();render();victory();return;}
  if(finished)say('Tous les circuits sont alimentés !','good');
  else if(showErrors)say(v.bad.size?'Les cases en rouge ne respectent pas les connexions ou le modèle.':v.full?'Vérifie les circuits restants.':'Aucune erreur détectée sur les connexions présentes.',v.bad.size?'error':'good');
@@ -129,6 +152,12 @@ function close(){$('modal').close();}
 function levels(){
  modal('<h2>Choisir un niveau</h2><div class="level-list">'+LEVELS.map(l=>'<button class="secondary level-btn '+(l.id===level.id?'current':'')+'" data-level="'+l.id+'">'+(data.levels[l.id]?.completed?'✓ ':'')+l.id+' · '+l.name+'<small>'+l.difficulty+' · '+l.w+' × '+l.h+'</small><div class="level-stars" aria-label="'+(data.levels[l.id]?.bestStars||0)+' étoiles">'+stars(data.levels[l.id]?.bestStars||0)+'</div></button>').join('')+'</div>');
 }
+function showModel(){
+ const width=Math.min(410,Math.max(150,(window.innerWidth||390)-76)),height=Math.max(150,(window.innerHeight||800)-200);
+ const size=fittedGrid(level.w,level.h,width,height);
+ modal('<h2>Modèle à reproduire</h2><p>'+$('challengeNote').textContent+'</p><div class="zoom-grid" style="--w:'+level.w+';--h:'+level.h+';width:'+size.width+'px;height:'+size.height+'px">'+$('model').innerHTML+'</div><div class="modal-actions"><button class="primary" data-action="close">Revenir au jeu</button></div>');
+}
+$('zoomModel').onclick=showModel;
 function victory(){
  modal('<div class="eyebrow">'+(assisted?'AVEC AIDE':'NIVEAU VALIDÉ')+'</div><h2>Bien joué ! ⚡</h2><div class="victory-stars" aria-label="'+rating()+' étoiles">'+stars(rating())+'</div><p>'+(solutionSeen?'Solution affichée : aucune étoile.':hintsUsed+' indice'+(hintsUsed>1?'s':'')+' utilisé'+(hintsUsed>1?'s':''))+'</p><p>Le réseau est entièrement connecté. '+moves+' coups · '+$('time').textContent+'.</p><div class="modal-actions"><button class="secondary" data-action="levels">Niveaux</button>'+(level.id<LEVELS.length?'<button class="primary" data-level="'+(level.id+1)+'">Suivant</button>':'<button class="primary" data-action="close">Terminer</button>')+'</div>');
 }
@@ -149,7 +178,8 @@ function down(e){
  if(finished||e.button!==0)return;const b=e.target.closest('[data-id]');if(!b)return;
  const id=+b.dataset.id;if(isFixed(id))return;
  const s=get(id),sh=Engine.shape(piece(id),s.r,s.f);
- drag={id,px:e.clientX,py:e.clientY,offset:b.classList.contains('cell')?[+b.dataset.x-s.x,+b.dataset.y-s.y]:sh[0].slice(0,2),started:false,pid:e.pointerId};
+ drag={id,px:e.clientX,py:e.clientY,offset:b.classList.contains('cell')?[+b.dataset.x-s.x,+b.dataset.y-s.y]:sh[0].slice(0,2),started:false,pid:e.pointerId,source:b};
+ try{b.setPointerCapture?.(e.pointerId);}catch(_){}
 }
 $('tray').addEventListener('pointerdown',down);$('board').addEventListener('pointerdown',down);
 function clearPreview(){document.querySelectorAll('.preview-ok,.preview-no').forEach(el=>el.classList.remove('preview-ok','preview-no'));}
@@ -162,7 +192,7 @@ window.addEventListener('pointermove',e=>{
  for(const [dx,dy] of Engine.shape(piece(s.id),s.r,s.f)){const c=$('board').querySelector('[data-x="'+(x+dx)+'"][data-y="'+(y+dy)+'"]');if(c)c.classList.add(ok?'preview-ok':'preview-no');}
  },{passive:false});
 function endDrag(e,cancel=false){
- if(!drag||drag.pid!==e.pointerId)return;const d=drag;drag=null;if(!d.started)return;
+ if(!drag||drag.pid!==e.pointerId)return;const d=drag;drag=null;try{d.source?.releasePointerCapture?.(d.pid);}catch(_){}if(!d.started)return;
  $('dragGhost').hidden=true;clearPreview();suppressClick=true;setTimeout(()=>suppressClick=false,120);
  if(cancel){render();return;}const target=document.elementFromPoint(e.clientX,e.clientY),b=target?.closest('#board .cell');if(b){render();place(d.id,+b.dataset.x,+b.dataset.y,d.offset);}
  else if(target?.closest('#tray')&&get(d.id).x!=null)edit(()=>{get(d.id).x=get(d.id).y=null;});else render();
@@ -171,4 +201,18 @@ window.addEventListener('pointerup',e=>endDrag(e));window.addEventListener('poin
 window.addEventListener('keydown',e=>{if($('modal').open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key.toLowerCase()==='r')change('r');if(e.key.toLowerCase()==='f')change('f');if(e.key.toLowerCase()==='n')change('n');if(e.key==='Escape'){selected=null;render();}});
 setInterval(clock,1000);setInterval(()=>{if(!finished)save();},5000);document.addEventListener('visibilitychange',()=>{lastTick=Date.now();save();});window.addEventListener('pagehide',save);
 load(data.active);clock();
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+window.addEventListener('resize',scheduleFit);
+window.addEventListener('orientationchange',scheduleFit);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',scheduleFit);
+if(typeof ResizeObserver!=='undefined'){
+ let observed='';const ro=new ResizeObserver(()=>{const a=$('board').parentElement,b=$('model').parentElement,m=window.matchMedia(MOBILE_QUERY).matches;
+ const dims=[a.clientWidth,m?a.clientHeight:0,b.clientWidth].join('/');
+ if(dims!==observed){observed=dims;scheduleFit();}
+ });ro.observe($('board').parentElement);ro.observe($('model').parentElement);
+}
+
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+ const hadController=!!navigator.serviceWorker.controller;let reloading=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloading){reloading=true;save();location.reload();}});
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});
+}

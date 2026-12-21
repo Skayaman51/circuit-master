@@ -1,4 +1,4 @@
-CIRCUIT MASTER – V3.0 / Digital Tools BB
+CIRCUIT MASTER – V1.1 / Digital Tools BB
 
 Installation GitHub Pages
 1. Créer un dépôt GitHub (par ex. circuit-master).
@@ -27,3 +27,12 @@ La solution complète donne 0 étoile. Le meilleur score est conservé par nivea
 Les indices consommés ne sont pas remboursés par Annuler. Refaire réinitialise la tentative.
 Les anciens scores V2 dont le nombre d'indices est inconnu ne reçoivent pas de note rétroactive.
 Les emplacements de réserve et les aperçus ont une taille fixe pour éviter les décalages.
+
+V1.1 : interface mobile portrait sans défilement, plateau dimensionné en pixels,
+modèle agrandissable, réserve compacte et capture du pointeur tactile.
+Sauvegarde V1 conservée (même clé de stockage).
+Mise à jour : remplacer les fichiers du ZIP dans le dépôt existant, puis attendre
+GitHub Pages. Fermer puis rouvrir l’application iPhone après la publication.
+La version 1.1 apparaît à côté du titre en portrait. Ne pas supprimer l’app ou
+effacer les données Safari pour actualiser : cela peut effacer la progression.
+Les tests de dimensions sont algorithmiques, le test Safari sur iPhone reste nécessaire.
