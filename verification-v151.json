@@ -1,0 +1,98 @@
+[
+  {
+    "id": 801,
+    "pieces": 10,
+    "mode": "terminals",
+    "outline": false,
+    "circuits": 3,
+    "nodes": 65
+  },
+  {
+    "id": 802,
+    "pieces": 10,
+    "mode": "terminals",
+    "outline": false,
+    "circuits": 3,
+    "nodes": 22
+  },
+  {
+    "id": 803,
+    "pieces": 11,
+    "mode": "terminals",
+    "outline": false,
+    "circuits": 2,
+    "nodes": 47
+  },
+  {
+    "id": 804,
+    "pieces": 11,
+    "mode": "terminals",
+    "outline": false,
+    "circuits": 2,
+    "nodes": 133
+  },
+  {
+    "id": 805,
+    "pieces": 12,
+    "mode": "terminals",
+    "outline": false,
+    "circuits": 3,
+    "nodes": 105
+  },
+  {
+    "id": 806,
+    "pieces": 12,
+    "mode": "terminals",
+    "outline": false,
+    "circuits": 3,
+    "nodes": 93
+  },
+  {
+    "id": 701,
+    "pieces": 10,
+    "mode": "terminals",
+    "outline": false,
+    "circuits": 3,
+    "nodes": 11
+  },
+  {
+    "id": 702,
+    "pieces": 10,
+    "mode": "terminals",
+    "outline": false,
+    "circuits": 3,
+    "nodes": 11
+  },
+  {
+    "id": 703,
+    "pieces": 11,
+    "mode": "terminals",
+    "outline": false,
+    "circuits": 2,
+    "nodes": 40
+  },
+  {
+    "id": 704,
+    "pieces": 11,
+    "mode": "terminals",
+    "outline": false,
+    "circuits": 2,
+    "nodes": 47
+  },
+  {
+    "id": 705,
+    "pieces": 12,
+    "mode": "outline",
+    "outline": true,
+    "circuits": 2,
+    "nodes": 13
+  },
+  {
+    "id": 706,
+    "pieces": 12,
+    "mode": "outline",
+    "outline": true,
+    "circuits": 2,
+    "nodes": 13
+  }
+]
