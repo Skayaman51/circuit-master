@@ -221,3 +221,22 @@ body{background:radial-gradient(ellipse at 18% 0,#214b48 0,transparent 52%),radi
  .mini-slot{height:calc(clamp(48px,7.5dvh,70px) - 15px)}
  .tier-tabs button{font-size:11px}
 }
+
+/* V1.5.2 — reserve vertical space for the actual playable grid. */
+@media (max-width:850px) and (orientation:portrait){
+ .shell{height:100dvh;gap:3px;padding-top:calc(env(safe-area-inset-top,0px) + 6px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4px)}
+ .layout{gap:4px}
+ .play{grid-template-columns:minmax(0,1fr) 66px;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:3px;padding:5px}
+ .reference .board-title{font-size:8px;line-height:9px;text-align:center}
+ .reference .zoom-label{font-size:8px;line-height:10px;padding-top:1px}
+ .stats{align-self:center}.rating-bar{align-self:center;flex-wrap:nowrap;font-size:9px;gap:3px}.stars{font-size:15px}
+ .working .board-wrap{padding:1px}
+ #status{height:22px;min-height:22px;line-height:11px;-webkit-line-clamp:2}
+ .inventory{padding:5px;gap:3px}
+ #tray{grid-template-columns:repeat(var(--tray-cols,6),minmax(0,1fr));grid-auto-rows:clamp(42px,6.1dvh,56px);gap:3px}
+ .tray-piece{height:clamp(42px,6.1dvh,56px);padding:1px;gap:0}
+ .mini-slot{height:calc(clamp(42px,6.1dvh,56px) - 13px)}
+ .selection-top{height:27px;min-height:27px}
+ .tools{margin-top:2px}.tools button{height:35px;min-height:35px;gap:1px}
+ .assist button,.board-actions button{height:33px;min-height:33px}
+}

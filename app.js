@@ -137,7 +137,7 @@ function render(){
  $('boardCount').textContent=states.filter(s=>s.x!=null).length+'/'+states.length+' pièces';
 
  const available=states.filter(s=>s.x==null);$('remaining').textContent=available.length+' restant'+(available.length>1?'s':'');
- $('tray').style.setProperty('--tray-cols',states.length<=6?states.length:Math.ceil(states.length/2));
+ $('tray').style.setProperty('--tray-cols',states.length<=6?states.length:Math.max(5,Math.ceil(states.length/2)));
  $('tray').innerHTML=states.map(s=>s.x==null?'<button class="tray-piece '+(s.id===selected?'selected ':'')+(revealed&&s.id===revealed.id?'hinted':'')+'" data-id="'+s.id+'" aria-label="Module '+(s.id+1)+'"><div class="mini-slot">'+mini(s,21)+'</div><small>M'+(s.id+1)+' · '+['A','B','N'][s.f]+'</small></button>':'<button class="tray-piece placed-slot '+(revealed&&s.id===revealed.id?'hinted':'')+'" disabled aria-label="Module '+(s.id+1)+' placé"><div class="mini-slot"><span class="placed-tick">✓</span></div><small>M'+(s.id+1)+' · Placé</small></button>').join('');
  const s=selected==null?null:get(selected);
  $('selectedName').textContent=s?'Module '+(s.id+1)+' · '+['Face A','Face B','Face neutre'][s.f]:'Choisis un module';

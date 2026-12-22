@@ -1,0 +1,1 @@
+V1.5.2 : optimisation de la taille réelle de la grille mobile. 220 niveaux et clé de sauvegarde inchangés. Modèle compact, réserve à deux rangées, hauteur dynamique. Tests Chromium et tests moteur effectués ; iPhone réel à vérifier.
