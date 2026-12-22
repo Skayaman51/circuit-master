@@ -1,51 +1,11 @@
-STAR LANE RACING — V1.7
+CIRCUIT MASTER V1.6 — Records et aides intelligentes
+Installation : extraire le ZIP et déposer tous les fichiers à la racine du dépôt GitHub existant. Commit changes, attendre GitHub Pages et rouvrir l'application. Ne pas supprimer l'application ni effacer ses données.
 
-INSTALLATION GITHUB PAGES
-1. Crée un dépôt GitHub (par exemple star-lane-racing).
-2. Extrais le ZIP et dépose TOUS les fichiers à la racine du dépôt.
-3. Commit : V1.7 - Initial release Star Lane Racing
-4. Settings > Pages > Deploy from a branch > main > / (root) > Save.
-5. Ouvre l'adresse GitHub Pages dans Safari sur l'iPhone.
-6. Partager > Sur l'écran d'accueil > Ajouter.
+220 niveaux inchangés : 56 multicolores, 56 monochromes, 108 Wizard bonus. Catalogue et moteur inchangés. Sauvegarde locale circuit-master.v3 ; migration automatique, étoiles et parties conservées. Portefeuille initial : 30 pièces + 5 par étoile déjà gagnée. Ancien meilleur temps sans nom : « Ancien record ».
 
-JOUER
-• Crée un pilote avec un prénom ou pseudo et un avatar. Chaque pilote a sa propre progression, garage et réglages.
-• Change de pilote depuis l’accueil ; reprise au niveau débloqué.
-• Niveau 1 sans obstacles, niveau 2 avec cônes dès le début.
-• Deux grandes flèches pour changer de voie. Sur PC : flèches clavier.
-• Klaxon : bouton au milieu ou barre d'espace.
-• Pause : bouton II ou Échap.
-• Les étoiles sont cumulatives (elles ne sont pas dépensées).
-• Les niveaux suivants se débloquent à l'arrivée avec au moins une vie, même sans étoile.
-• 3 vies par niveau : un obstacle retire une vie et ralentit ; à zéro, recommence le niveau.
-• La balade est illimitée et sans perte de vie.
-• 100 niveaux, profils conservés.
-• 24 véhicules, dont le tracteur accessible dès le départ.
-• Rejouer un niveau permet de récolter de nouvelles étoiles.
-• Vitesse lente : 1,25× ; moyenne : 1,65× ; rapide : 2,10× (par rapport à la base du moteur).
-• Les réglages permettent de modifier la vitesse et couper les sons.
-• Progression stockée sur l'appareil dans le navigateur.
-• Après le premier chargement en ligne, le service worker permet de jouer hors connexion.
-• La voix « Bravo + prénom » est de retour et peut être réglée indépendamment des bruitages.
-• 40 avatars, modifiables depuis les réglages.
-• Utilise Vérifier la mise à jour, sans désinstaller. Tu peux aussi exporter/importer les profils (fichier JSON) dans les réglages.
-
-• Flèche de retour fixe dans le garage, les niveaux et les réglages, même en défilant.
-
-V1.7 — ALBUM ET BONUS
-• 100 cartes, une par niveau classé 3 étoiles. Les anciens résultats sont automatiquement reconnus. Aucun doublon, aucun achat.
-• Les cartes sont attribuées par une permutation fixe des niveaux, ce qui protège les collections lors de la restauration de sauvegardes.
-• 7 trophées calculés depuis la progression existante.
-• Caisses mystères à partir du niveau 2 et en balade. Bonus automatiques ; le HUD indique les effets actifs.
-• Double étoiles : double le gain du garage, pas le nombre d'étoiles physiques utilisées pour le classement du circuit.
-• Sauvegarder les profils avant mise à jour ; ne pas désinstaller l'application.
-
-V1.8 : 100 illustrations originales WebP intégrées, fiches, effet holographique et animation. Identifiants et sauvegardes inchangés.
-
-V1.8.1 — CORRECTIF DE MISE À JOUR
-• Déposez les sept fichiers à la racine du dépôt, notamment sw.js et version.json.
-• Commit : V1.8.1 - Fix automatic PWA updates
-• Ne désinstallez pas le jeu. Depuis l'ancienne version, exportez une sauvegarde, puis utilisez « Vérifier la mise à jour » dans les réglages ou l'écran des profils après le déploiement.
-• Les nouvelles versions vérifient version.json au démarrage, au retour au premier plan et périodiquement. Actualisation automatique à l'accueil ou à l'écran des profils, jamais pendant une course.
-• Pour les versions suivantes : modifier APP_VERSION, l'affichage, version.json et CACHE dans sw.js.
-• La clé de stockage, l'identité PWA et les cartes restent inchangées.
+Récompenses : 5 pièces par nouvelle étoile (uniquement le complément si amélioration) ; 5 pièces pour le premier niveau réellement résolu de la journée ; 5 pièces pour un nouveau meilleur temps, au plus une fois par niveau et par jour. Monnaie uniquement virtuelle.
+Podium : 3 meilleurs temps sans aide par niveau. Quand une performance entre au podium, saisir son prénom/pseudo et OK. Le dernier nom est mémorisé. Temps visible dans la liste des niveaux et podium accessible en touchant le chronomètre. Aucun classement partagé entre appareils.
+Aides : indice intelligent 3 pièces (position, face et orientation, privilégie les bornes et les circuits actifs), aperçus 2/3/5 secondes à 5/8/12 pièces (plateau préservé), solution complète 25 pièces (niveau terminé sans étoile). 3 étoiles sans aide, 2 avec une aide, 1 avec 2 ou plus. Les aides ne sont pas remboursées à l'annulation ou au replay. Ancien indice en attente effacé lors de la migration, nombre d'aides conservé.
+Modèle : bornes reliées lorsque la direction était déjà imposée par un tracé visible ; aucun indice supplémentaire dans les niveaux à bornes seules. Modèle plus grand sur mobile, un bouton Aide dans les commandes du plateau pour libérer de l'espace. Chronomètre suspendu dans les fenêtres et si la page est masquée.
+Victoire : bouton Rejouer immédiat ; récompense et podium affichés.
+Tests : node test-v16.cjs (112 solutions uniques, placements, sauvegardes, portefeuille, records, aperçus, indice actif, continuité et migration). Rendu physique Safari/iPhone et équilibrage économique à valider par le joueur.
