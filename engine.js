@@ -72,7 +72,9 @@ const Engine = (() => {
   const full=g.size===level.w*level.h;
   return {g,bad,lit,connected,full,won:!error&&full&&!bad.size&&connected===level.terminals.length/2&&states.length===level.pieces.length&&states.every(s=>s.x!=null)};
  }
- const initial=level=>level.pieces.map(p=>level.fixed.includes(p.id)?{...level.solution.find(s=>s.id===p.id)}:{id:p.id,x:null,y:null,r:0,f:0});
+ const hasTerminal=face=>face.some(([, ,m])=>m===1||m===2||m===4||m===8);
+ // Start catalogue modules with their sole terminal visible, independently of the solution.
+ const initial=level=>level.pieces.map(p=>level.fixed.includes(p.id)?{...level.solution.find(s=>s.id===p.id)}:{id:p.id,x:null,y:null,r:0,f:(level.campaign==='color'||level.campaign==='mono')&&p.back&&!hasTerminal(p.cells)&&hasTerminal(p.back)?1:0});
  return {shape,grid,canPlace,validate,initial,key};
 })();
 if(typeof module!=='undefined')module.exports=Engine;

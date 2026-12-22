@@ -1,18 +1,21 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const COLORS=['#61717a','#65e8c1','#ffb54d','#92a9ff','#ef8cd9'];
+const GOLD='#f9c95e';
+const circuitColor=c=>level?.campaign==='mono'&&c===1?GOLD:(COLORS[c]||'#fff');
 const STORAGE='circuit-master.v3';
-let data={active:101,levels:{}},storageOK=true;
+let data={active:301,levels:{}},storageOK=true;
 try{const raw=localStorage.getItem(STORAGE)||localStorage.getItem('circuit-master.v2');if(raw){const parsed=JSON.parse(raw);if(parsed&&parsed.levels&&LEVELS.some(l=>l.id===parsed.active))data=parsed;}}catch(e){storageOK=false;}
 let level,states,selected=null,undoStack=[],moves=0,elapsed=0,assisted=false,hintsUsed=0,solutionSeen=false,finished=false,showErrors=false,lastTick=Date.now();
+let hintStep=0,hintId=null;
 let drag=null,suppressClick=false,homeOpen=false,menuCampaign="color",menuTier=0;
 const TIERS=["Initiation","Facile","Intermédiaire","Difficile","Expert"];
 const copy=o=>JSON.parse(JSON.stringify(o));
 const get=id=>states.find(s=>s.id===id);
 const piece=id=>level.pieces.find(p=>p.id===id);
 const isFixed=id=>level.fixed.includes(id);
-const campaign=l=>l.campaign||'archive';
-const GROUP_NAMES={color:'Multicolore',mono:'Monochrome',archive:'Anciens défis'};
+const campaign=l=>l.campaign||'wizard';
+const GROUP_NAMES={color:'Multicolore',mono:'Monochrome',wizard:'Wizard'};
 const groupLevels=key=>LEVELS.filter(l=>campaign(l)===key).sort((a,b)=>displayNumber(a)-displayNumber(b));
 const displayNumber=l=>l.number||l.id;
 function nextLevel(){const list=groupLevels(campaign(level));return list[list.findIndex(l=>l.id===level.id)+1];}
@@ -52,7 +55,7 @@ function stars(n){return '<span class="star-on">'+'★'.repeat(n)+'</span><span 
 function save(){
  data.active=level.id;
  const old=data.levels[level.id]||{};
- data.levels[level.id]={...old,states:copy(states),moves,elapsed,assisted,hintsUsed,solutionSeen,finished,completed:old.completed||finished};
+ data.levels[level.id]={...old,states:copy(states),moves,elapsed,assisted,hintsUsed,solutionSeen,finished,hintStep,hintId,completed:old.completed||finished};
  try{localStorage.setItem(STORAGE,JSON.stringify(data));storageOK=true;}catch(e){storageOK=false;}
  $('saveStatus').textContent=storageOK?'Progression sauvegardée sur cet appareil':'Sauvegarde locale indisponible';
 }
@@ -61,11 +64,14 @@ function clock(){
  lastTick=n;const s=Math.floor(elapsed);$('time').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 }
 function load(id){
+ if(!LEVELS.some(l=>l.id===id&&campaign(l)!=='wizard'))id=301;
  hideHome();
  level=LEVELS.find(l=>l.id===id)||LEVELS[0]; const d=data.levels[level.id]||{};
  states=Engine.initial(level); if(Array.isArray(d.states)&&d.states.length===level.pieces.length&&d.states.every((s,i)=>s.id===level.pieces[i].id&&Number.isInteger(s.r)&&s.r>=0&&s.r<4&&[0,1,2].includes(s.f)&&(s.f!==2||piece(s.id).neutral)&&(s.x===null||Number.isInteger(s.x)&&Number.isInteger(s.y)))&&!Engine.grid(level,d.states).error)states=copy(d.states);
+ // Migrate only untouched V1.4.1 starts; do not overwrite any played position or orientation.
+ if(!d.moves&&!d.hintsUsed&&!d.finished&&states.every(s=>s.x===null&&s.r===0&&s.f===0))states=Engine.initial(level);
  for(const id of level.fixed){const s=level.solution.find(p=>p.id===id);Object.assign(get(id),s);}
- moves=d.moves||0;elapsed=d.elapsed||0;hintsUsed=Number.isInteger(d.hintsUsed)?Math.max(0,d.hintsUsed):(d.assisted?2:0);solutionSeen=!!d.solutionSeen;assisted=hintsUsed>0||solutionSeen;finished=Engine.validate(level,states).won;selected=null;undoStack=[];showErrors=false;lastTick=Date.now();render();save();
+ hintStep=d.hintStep||0;hintId=d.hintId??null; moves=d.moves||0;elapsed=d.elapsed||0;hintsUsed=Number.isInteger(d.hintsUsed)?Math.max(0,d.hintsUsed):(d.assisted?2:0);solutionSeen=!!d.solutionSeen;assisted=hintsUsed>0||solutionSeen;finished=Engine.validate(level,states).won;selected=null;undoStack=[];showErrors=false;lastTick=Date.now();render();save();
 }
 function snapshot(){undoStack.push({states:copy(states),moves,finished});if(undoStack.length>80)undoStack.shift();}
 function edit(fn){
@@ -75,15 +81,24 @@ function edit(fn){
 function say(s,cls=''){$('status').textContent=s;$('status').className=cls;}
 function trace(m,c,lit=false,small=false){
  if(!m)return '';
- const color=COLORS[c]||'#fff',ends=[[50,0],[100,50],[50,100],[0,50]],degree=ends.filter((_,i)=>m&(1<<i)).length;
+ const color=circuitColor(c),ends=[[50,0],[100,50],[50,100],[0,50]],degree=ends.filter((_,i)=>m&(1<<i)).length;
  const path=ends.map(([x,y],i)=>m&(1<<i)?'M50 50 L'+x+' '+y:'').join(' ');
  return '<svg class="trace" viewBox="0 0 100 100" aria-hidden="true"><path d="'+path+'" stroke="'+color+'" stroke-width="'+(lit?15:small?18:13)+'" stroke-linecap="round" fill="none" opacity="'+(lit?1:.86)+'"/>'+(degree===1?'<circle cx="50" cy="50" r="15" fill="'+color+'" stroke="#0c2028" stroke-width="3"/>':'<circle cx="50" cy="50" r="5.5" fill="'+color+'"/>')+'</svg>';
 }
-function mini(s,size=21){
- const sh=Engine.shape(piece(s.id),s.r,s.f),w=Math.max(...sh.map(c=>c[0]))+1,h=Math.max(...sh.map(c=>c[1]))+1;
+function mini(s,size=21,p=piece(s.id)){
+ const sh=Engine.shape(p,s.r,s.f),w=Math.max(...sh.map(c=>c[0]))+1,h=Math.max(...sh.map(c=>c[1]))+1;
  return '<div class="mini" style="--mw:'+w+';--mh:'+h+';--ms:'+size+'px">'+sh.map(([x,y,m,c])=>'<div class="mini-cell" style="grid-column:'+(x+1)+';grid-row:'+(y+1)+'">'+trace(m,c,false,true)+'</div>').join('')+'</div>';
 }
+function matchesTarget(a){
+ const s=get(a.id);return !!s&&s.x===a.x&&s.y===a.y&&JSON.stringify(Engine.shape(piece(a.id),s.r,s.f))===JSON.stringify(Engine.shape(piece(a.id),a.r,a.f));
+}
+function currentHint(){return hintStep>0?level.solution.find(a=>a.id===hintId&&!isFixed(a.id)&&!matchesTarget(a)):null;}
+function hintTarget(){return currentHint()||level.solution.find(a=>!isFixed(a.id)&&!matchesTarget(a));}
+function hintAnchor(a){const [x,y]=Engine.shape(piece(a.id),a.r,a.f)[0];return Engine.key(a.x+x,a.y+y);}
 function render(){
+ $('appShell').style.setProperty('--circuit-glow',campaign(level)==='mono'?'#f9c95e88':'#65f0cb77');
+ $('appShell').style.setProperty('--lit-bg',campaign(level)==='mono'?'#453925':'#1b3c38');
+ const revealed=currentHint();if(!revealed){hintStep=0;hintId=null;}
  const v=Engine.validate(level,states), board=$('board'), tmap=new Map(level.terminals.map(t=>[Engine.key(t.x,t.y),t.c])), guide=Engine.grid(level,level.solution).g;
  $('difficulty').textContent=GROUP_NAMES[campaign(level)]+' · '+displayNumber(level)+' · '+level.difficulty;
  $('levelName').textContent=level.name;
@@ -100,9 +115,10 @@ function render(){
  for(let y=0;y<level.h;y++)for(let x=0;x<level.w;x++){
   const k=Engine.key(x,y),a=v.g.get(k);
   let cls='cell '+(a?'has':'empty')+(a&&isFixed(a.id)?' fixed':'')+(a&&a.id===selected?' sel':'')+(v.lit.has(k)?' lit':'')+(showErrors&&v.bad.has(k)?' invalid':'');
+  const hintSquare=revealed&&k===hintAnchor(revealed);if(hintSquare)cls+=' hint-square';
   let style='';
 
-  out+='<button type="button" class="'+cls+'" data-x="'+x+'" data-y="'+y+'" '+(a?'data-id="'+a.id+'" ':'')+'style="'+style+'" aria-label="Case '+(x+1)+', '+(y+1)+(a?', module '+(a.id+1):', libre')+'">'+(a?trace(a.m,a.c,v.lit.has(k)):'')+(a&&Engine.shape(piece(a.id),get(a.id).r,get(a.id).f)[0][0]+get(a.id).x===x&&Engine.shape(piece(a.id),get(a.id).r,get(a.id).f)[0][1]+get(a.id).y===y?'<span class="tile-number">'+(a.id+1)+'</span>':'')+(a&&isFixed(a.id)?'<span class="fixed-marker">▪</span>':'')+'</button>';
+  out+='<button type="button" class="'+cls+'" data-x="'+x+'" data-y="'+y+'" '+(a?'data-id="'+a.id+'" ':'')+'style="'+style+'" aria-label="Case '+(x+1)+', '+(y+1)+(a?', module '+(a.id+1):', libre')+'">'+(a?trace(a.m,a.c,v.lit.has(k)):'')+(hintSquare?'<span class="hint-pin">✦ M'+(revealed.id+1)+'</span>':'')+(a&&Engine.shape(piece(a.id),get(a.id).r,get(a.id).f)[0][0]+get(a.id).x===x&&Engine.shape(piece(a.id),get(a.id).r,get(a.id).f)[0][1]+get(a.id).y===y?'<span class="tile-number">'+(a.id+1)+'</span>':'')+(a&&isFixed(a.id)?'<span class="fixed-marker">▪</span>':'')+'</button>';
  }
  board.innerHTML=out;
  const model=$('model');model.style.setProperty('--w',level.w);model.style.setProperty('--h',level.h);
@@ -110,7 +126,7 @@ function render(){
  for(let y=0;y<level.h;y++)for(let x=0;x<level.w;x++){
   const k=Engine.key(x,y),g=guide.get(k),t=tmap.get(k),show=level.mode==='full'||(level.mode==='partial'&&g.m&&((x+2*y+level.id)%3===0));
   const style=level.outline?['--gt','--gr','--gb','--gl'].map((p,i)=>{const [dx,dy]=[[0,-1],[1,0],[0,1],[-1,0]][i];return p+':'+(guide.get(Engine.key(x+dx,y+dy))?.id===g.id?'0':'1px');}).join(';'):'';
-  ref+='<div class="model-cell '+(level.outline?'guide':'')+'" style="'+style+'">'+(show?trace(g.m,g.c):'')+(t?'<i class="terminal" style="--color:'+COLORS[t]+'"></i>':'')+'</div>';
+  ref+='<div class="model-cell '+(level.outline?'guide':'')+'" style="'+style+'">'+(show?trace(g.m,g.c):'')+(t?'<i class="terminal" style="--color:'+circuitColor(t)+'"></i>':'')+'</div>';
  }
  model.innerHTML=ref;
  const descriptions={full:'Reconstitue exactement les tracés du modèle avec toutes tes pièces.',outline:'Respecte les contours des pièces et relie les bornes de même couleur.',partial:'Respecte les portions de circuit visibles et relie les bornes de même couleur.',terminals:'Relie toutes les paires de bornes de même couleur en remplissant entièrement le plateau.'};
@@ -120,7 +136,7 @@ function render(){
 
  const available=states.filter(s=>s.x==null);$('remaining').textContent=available.length+' restant'+(available.length>1?'s':'');
  $('tray').style.setProperty('--tray-cols',states.length<=6?states.length:Math.ceil(states.length/2));
- $('tray').innerHTML=states.map(s=>s.x==null?'<button class="tray-piece '+(s.id===selected?'selected':'')+'" data-id="'+s.id+'" aria-label="Module '+(s.id+1)+'"><div class="mini-slot">'+mini(s,21)+'</div><small>M'+(s.id+1)+' · '+['A','B','N'][s.f]+'</small></button>':'<button class="tray-piece placed-slot" disabled aria-label="Module '+(s.id+1)+' placé"><div class="mini-slot"><span class="placed-tick">✓</span></div><small>M'+(s.id+1)+' · Placé</small></button>').join('');
+ $('tray').innerHTML=states.map(s=>s.x==null?'<button class="tray-piece '+(s.id===selected?'selected ':'')+(revealed&&s.id===revealed.id?'hinted':'')+'" data-id="'+s.id+'" aria-label="Module '+(s.id+1)+'"><div class="mini-slot">'+mini(s,21)+'</div><small>M'+(s.id+1)+' · '+['A','B','N'][s.f]+'</small></button>':'<button class="tray-piece placed-slot '+(revealed&&s.id===revealed.id?'hinted':'')+'" disabled aria-label="Module '+(s.id+1)+' placé"><div class="mini-slot"><span class="placed-tick">✓</span></div><small>M'+(s.id+1)+' · Placé</small></button>').join('');
  const s=selected==null?null:get(selected);
  $('selectedName').textContent=s?'Module '+(s.id+1)+' · '+['Face A','Face B','Face neutre'][s.f]:'Choisis un module';
  $('preview').innerHTML=s?mini(s,21):''; $('quickFace').disabled=!s||finished||isFixed(selected); $('quickFace').textContent=s?'⇄ '+['A → B','B → A','N → A'][s.f]:'⇄ A/B'; $('inspectPiece').disabled=!s||finished;
@@ -130,10 +146,11 @@ function render(){
  $('neutral').disabled=!s||finished||isFixed(selected)||!piece(selected).neutral;
  $('remove').disabled=!s||s.x==null||finished||isFixed(selected);
  $('undo').disabled=!undoStack.length;$('hint').disabled=$('solution').disabled=finished;
- $('check').disabled=finished; scheduleFit();
+ $('check').disabled=finished; $('hint').textContent=revealed?'✦ Indice '+(hintStep+1)+'/3':'✦ Indice'; scheduleFit();
  if(v.won&&!finished){finished=true;data.levels[level.id]={...data.levels[level.id],completed:true,bestStars:Math.max(data.levels[level.id]?.bestStars||0,rating())};if(!assisted){const d=data.levels[level.id];d.best=d.best==null?elapsed:Math.min(d.best,elapsed);}save();render();victory();return;}
  if(finished)say('Tous les circuits sont alimentés !','good');
  else if(showErrors)say(v.bad.size?'Les cases en rouge ne respectent pas les connexions ou le modèle.':v.full?'Vérifie les circuits restants.':'Aucune erreur détectée sur les connexions présentes.',v.bad.size?'error':'good');
+ else if(revealed)say('✦ M'+(revealed.id+1)+(hintStep===2?' · '+['Face A','Face B','Neutre'][revealed.f]+' · orientation indiquée':' : vise la case dorée.'),'hint-status');
  else if(s)say('Module '+(s.id+1)+' sélectionné. Retouche la pièce en réserve pour tourner, ou pose-la.');
  else say('Choisis une pièce dans la réserve, puis pose-la.');
 }
@@ -153,14 +170,27 @@ function change(kind){
  if(kind==='n'){if(!piece(s.id).neutral)return;n.f=n.f===2?0:2;}
  edit(()=>{if(n.x!=null&&!Engine.canPlace(level,states,n)){n.x=n.y=null;}Object.assign(s,n);});
 }
-function hint(){
+function hint(direct=false){
  if(finished)return;
- const target=level.solution.find(a=>!isFixed(a.id)&&JSON.stringify(get(a.id))!==JSON.stringify(a)&&!(get(a.id).x===a.x&&get(a.id).y===a.y&&get(a.id).r===a.r&&get(a.id).f===a.f));
+ const target=hintTarget();
  if(!target){say('Tous les modules correspondent déjà à la solution.');return;}
+ if(hintId!==target.id){hintId=target.id;hintStep=0;}
+ hintStep=direct?3:hintStep+1;
+ if(hintStep<3){
+  hintsUsed++;assisted=true;selected=target.id;
+  if(hintStep===2){
+   // Put the correct face and orientation in the tray, without giving the player the placement.
+   const s=get(target.id);
+   if(s.f!==target.f||s.r!==target.r)edit(()=>{s.f=target.f;s.r=target.r;s.x=s.y=null;});
+   else if(s.x!=null&&!matchesTarget(target))edit(()=>{s.x=s.y=null;});
+  }
+  render();save();return;
+ }
+ hintStep=0;hintId=null;
  edit(()=>{hintsUsed++;assisted=true;const covers=new Set(Engine.shape(piece(target.id),target.r,target.f).map(([x,y])=>Engine.key(x+target.x,y+target.y)));
  for(const s of states)if(s.id!==target.id&&s.x!=null&&!isFixed(s.id)&&Engine.shape(piece(s.id),s.r,s.f).some(([x,y])=>covers.has(Engine.key(x+s.x,y+s.y))))s.x=s.y=null;
  Object.assign(get(target.id),target);selected=target.id;});
- if(!finished)say('Un module a été placé dans une position correcte.','good');
+ if(!finished)say('✦ M'+(target.id+1)+' placé correctement.','hint-status');
 }
 function modal(html){$('modalContent').innerHTML=html;if(!$('modal').open)$('modal').showModal();}
 function close(){$('modal').close();}
@@ -171,7 +201,7 @@ function campaignStats(key){
 function renderHome(){
  const a=campaignStats('color'),b=campaignStats('mono'),resume=finished&&nextLevel()?nextLevel():level;
  const cards=[['color',a,'Multicolore','Relie les couleurs correspondantes.'],['mono',b,'Monochrome','Une seule couleur, à toi de trouver les connexions.']];
- $('homeScreen').innerHTML='<div class="home-hero"><div class="home-art" aria-hidden="true"><i></i><i></i><i></i><i></i><span>⚡</span></div><div class="eyebrow">CIRCUIT MASTER</div><h2>À toi de connecter.</h2><p>100 défis · 2 campagnes</p><div class="home-score"><strong>★ '+(a.stars+b.stars)+' / 300</strong><span>'+(a.done+b.done)+' / 100 réussis</span></div><div class="progress-track"><div style="width:'+((a.stars+b.stars)/3)+'%"></div></div></div><button class="primary resume" data-resume="1">▶ '+(resume.id!==level.id?'Continuer':moves?'Reprendre':'Jouer')+' · '+GROUP_NAMES[campaign(resume)]+' '+displayNumber(resume)+'</button><div class="home-campaigns">'+cards.map(([k,d,title,desc])=>'<button class="mode-card '+k+'" data-home-mode="'+k+'"><span class="mode-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="mode-info"><strong>'+title+'</strong><span>'+desc+'</span><span class="mode-progress">'+d.done+' / '+d.total+' · ★ '+d.stars+' / '+d.total*3+'</span></span><span class="mode-arrow">›</span></button>').join('')+'</div><button class="archive-link" data-home-mode="archive">Anciens défis · 8 niveaux ›</button>';
+ $('homeScreen').innerHTML='<div class="home-hero"><div class="home-art" aria-hidden="true"><i></i><i></i><i></i><i></i><span>⚡</span></div><div class="eyebrow">CIRCUIT MASTER</div><h2>À toi de connecter.</h2><p>20 défis de test · 12 pièces</p><div class="home-score"><strong>★ '+(a.stars+b.stars)+' / 60</strong><span>'+(a.done+b.done)+' / 20 réussis</span></div><div class="progress-track"><div style="width:'+((a.stars+b.stars)*100/60)+'%"></div></div></div><button class="primary resume" data-resume="1">▶ '+(resume.id!==level.id?'Continuer':moves?'Reprendre':'Jouer')+' · '+GROUP_NAMES[campaign(resume)]+' '+displayNumber(resume)+'</button><div class="home-campaigns">'+cards.map(([k,d,title,desc])=>'<button class="mode-card '+k+'" data-home-mode="'+k+'"><span class="mode-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="mode-info"><strong>'+title+'</strong><span>'+desc+'</span><span class="mode-progress">'+d.done+' / '+d.total+' · ★ '+d.stars+' / '+d.total*3+'</span></span><span class="mode-arrow">›</span></button>').join('')+'</div><div class="home-catalogue"><button class="secondary" data-catalogue="1">▦ Catalogue des 12 pièces</button><button class="secondary" data-home-mode="wizard">🔒 Wizard · Bonus à venir</button></div>';
 }
 function showHome(){
  if($('modal').open)close();save();homeOpen=true;$('appShell').classList?.add('home-view');$('homeScreen').hidden=false;renderHome();lastTick=Date.now();
@@ -180,12 +210,16 @@ function hideHome(){
  homeOpen=false;$('appShell').classList?.remove('home-view');$('homeScreen').hidden=true;lastTick=Date.now();
 }
 $('homeBtn').onclick=showHome;
-$('homeScreen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.resume){if(finished&&nextLevel())load(nextLevel().id);else{hideHome();scheduleFit();}}else if(b.dataset.homeMode)levels(b.dataset.homeMode,0);});
-function levels(key=campaign(level),tier=key===campaign(level)?Math.floor((displayNumber(level)-1)/10):0){
+$('homeScreen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.resume){if(finished&&nextLevel())load(nextLevel().id);else{hideHome();scheduleFit();}}else if(b.dataset.catalogue)showCatalogue();else if(b.dataset.homeMode)levels(b.dataset.homeMode,0);});
+function levels(key=campaign(level),tier=key===campaign(level)?Math.floor((displayNumber(level)-1)/2):0){
  if(!GROUP_NAMES[key])key=campaign(level);
+ if(key==='wizard'){modal('<h2>🔒 Wizard</h2><p>Les 108 anciens défis sont conservés avec ta progression. Le bonus sera débloqué après les 100 niveaux de la future campagne complète. Cette version de test contient 20 nouveaux défis.</p><div class="modal-actions"><button class="primary" data-action="close">Retour</button></div>');return;}
  menuCampaign=key;menuTier=Math.max(0,Math.min(4,tier));
- const all=groupLevels(key),list=key==='archive'?all:all.filter(l=>Math.floor((displayNumber(l)-1)/10)===menuTier);
- modal('<h2>Choisir un niveau</h2><div class="campaign-tabs">'+['color','mono','archive'].map(k=>'<button class="secondary '+(key===k?'current':'')+'" data-campaign="'+k+'">'+GROUP_NAMES[k]+'</button>').join('')+'</div><p class="campaign-note">'+(key==='color'?'Les couleurs indiquent les paires de bornes.':key==='mono'?'Toutes les bornes ont la même couleur : trouve toi-même les paires.':'Les 8 premiers défis restent disponibles avec ta progression. Leur unicité n’a pas été vérifiée.')+'</p>'+(key==='archive'?'':'<div class="tier-tabs">'+TIERS.map((t,i)=>'<button data-tier="'+i+'" class="tier-'+i+' '+(menuTier===i?'current':'')+'">'+t+'<small>'+all.filter(l=>Math.floor((displayNumber(l)-1)/10)===i&&data.levels[l.id]?.completed).length+'/10</small></button>').join('')+'</div>')+'<div class="level-list">'+list.map(l=>'<button class="secondary level-btn tier-'+menuTier+' '+(l.id===level.id?'current':'')+'" data-level="'+l.id+'">'+(data.levels[l.id]?.completed?'✓ ':'')+displayNumber(l)+' · '+l.name+'<small>'+l.difficulty+' · '+l.w+' × '+l.h+'</small><div class="level-stars" aria-label="'+(data.levels[l.id]?.bestStars||0)+' étoiles">'+stars(data.levels[l.id]?.bestStars||0)+'</div></button>').join('')+'</div>');
+ const all=groupLevels(key),list=key==='wizard'?all:all.filter(l=>Math.floor((displayNumber(l)-1)/2)===menuTier);
+ modal('<h2>Choisir un niveau</h2><div class="campaign-tabs">'+['color','mono','wizard'].map(k=>'<button class="secondary '+(key===k?'current':'')+'" data-campaign="'+k+'">'+GROUP_NAMES[k]+'</button>').join('')+'</div><p class="campaign-note">'+(key==='color'?'Les couleurs indiquent les paires de bornes.':key==='mono'?'Toutes les bornes ont la même couleur : trouve toi-même les paires.':'Bonus de fin de campagne.')+'</p>'+(key==='wizard'?'':'<div class="tier-tabs">'+TIERS.map((t,i)=>'<button data-tier="'+i+'" class="tier-'+i+' '+(menuTier===i?'current':'')+'">'+t+'<small>'+all.filter(l=>Math.floor((displayNumber(l)-1)/2)===i&&data.levels[l.id]?.completed).length+ '/2</small></button>').join('')+'</div>')+'<div class="level-list">'+list.map(l=>'<button class="secondary level-btn tier-'+menuTier+' '+(l.id===level.id?'current':'')+'" data-level="'+l.id+'">'+(data.levels[l.id]?.completed?'✓ ':'')+displayNumber(l)+' · '+l.name+'<small>'+l.difficulty+' · '+l.w+' × '+l.h+'</small><div class="level-stars" aria-label="'+(data.levels[l.id]?.bestStars||0)+' étoiles">'+stars(data.levels[l.id]?.bestStars||0)+'</div></button>').join('')+'</div>');
+}
+function showCatalogue(){
+ modal('<h2>Les 12 pièces</h2><p>Les formes et tracés restent identiques. Les couleurs s’adaptent au défi. ● = borne. Les modules M1, M3 et M8 possèdent aussi une face neutre.</p><div class="catalogue-grid">'+CATALOGUE.map(p=>'<article class="catalogue-card"><strong>M'+(p.id+1)+' · '+p.name+'</strong><div class="catalogue-faces">'+[0,1,...(p.neutral?[2]:[])].map(f=>'<div class="catalogue-face">'+mini({id:p.id,r:0,f},15,p)+'<small>'+['A','B','N'][f]+'</small></div>').join('')+'</div></article>').join('')+'</div>');
 }
 function showPiece(){
  if(selected==null||finished)return;
@@ -203,9 +237,9 @@ $('zoomModel').onclick=showModel;
 function victory(){
  modal('<div class="eyebrow">'+(assisted?'AVEC AIDE':'NIVEAU VALIDÉ')+'</div><h2>Bien joué ! ⚡</h2><div class="victory-stars" aria-label="'+rating()+' étoiles">'+stars(rating())+'</div><p>'+(solutionSeen?'Solution affichée : aucune étoile.':hintsUsed+' indice'+(hintsUsed>1?'s':'')+' utilisé'+(hintsUsed>1?'s':''))+'</p><p>Le réseau est entièrement connecté. '+moves+' coups · '+$('time').textContent+'.</p><div class="modal-actions"><button class="secondary" data-action="levels">Niveaux</button>'+(nextLevel()?'<button class="primary" data-level="'+nextLevel().id+'">Suivant</button>':'<button class="primary" data-action="close">Terminer</button>')+'</div>');
 }
-$('modalContent').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.campaign){levels(b.dataset.campaign,0);return;}if(b.dataset.tier!==undefined){levels(menuCampaign,+b.dataset.tier);return;}if(b.dataset.inspectFace!==undefined){const f=+b.dataset.inspectFace;close();if(selected!=null&&!finished){const s=get(selected);if(f!==s.f)edit(()=>{const n={...s,f};if(n.x!=null&&!Engine.canPlace(level,states,n))n.x=n.y=null;Object.assign(s,n);});}return;}if(b.dataset.level){close();load(+b.dataset.level);return;}switch(b.dataset.action){case'levels':levels();break;case'close':close();break;case'reset':close();states=Engine.initial(level);moves=elapsed=hintsUsed=0;solutionSeen=assisted=finished=false;selected=null;undoStack=[];showErrors=false;lastTick=Date.now();render();save();break;case'givehint':close();hint();break;case'solve':close();edit(()=>{states=copy(level.solution);assisted=true;solutionSeen=true;selected=null;});break;}});
+$('modalContent').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.campaign){levels(b.dataset.campaign,0);return;}if(b.dataset.tier!==undefined){levels(menuCampaign,+b.dataset.tier);return;}if(b.dataset.inspectFace!==undefined){const f=+b.dataset.inspectFace;close();if(selected!=null&&!finished){const s=get(selected);if(f!==s.f)edit(()=>{const n={...s,f};if(n.x!=null&&!Engine.canPlace(level,states,n))n.x=n.y=null;Object.assign(s,n);});}return;}if(b.dataset.level){close();load(+b.dataset.level);return;}switch(b.dataset.action){case'levels':levels();break;case'close':close();break;case'reset':close();states=Engine.initial(level);moves=elapsed=hintsUsed=hintStep=0;hintId=null;solutionSeen=assisted=finished=false;selected=null;undoStack=[];showErrors=false;lastTick=Date.now();render();save();break;case'givehint':close();hint();break;case'directhint':close();hint(true);break;case'solve':close();edit(()=>{states=copy(level.solution);assisted=true;solutionSeen=true;selected=null;});break;}});
 $('closeDialog').onclick=close;$('openLevels').onclick=()=>levels();
-$('help').onclick=()=>modal('<h2>Comment jouer</h2><p>Le modèle à gauche est le défi. Le plateau de droite est vide au départ. Utilise toutes les pièces de ta réserve pour reproduire les indices du modèle. En multicolore, relie les bornes de même couleur. En monochrome, trouve toi-même les paires. Aucun circuit ne peut rester ouvert ni former une boucle isolée.</p><ul><li>Choisis un module, puis touche une case libre. Le premier carré du module (en haut, à gauche parmi les carrés de la première rangée) se place sur la case touchée.</li><li>Retouche le module sélectionné dans la réserve pour le tourner. Le bouton A → B change directement sa face. Tu peux aussi glisser un module, y compris du plateau vers la réserve.</li><li>Tourne le module ou passe de la face A à la face B : les nouveaux modules ont deux véritables tracés différents. Dans les anciens défis, la face B conserve la règle précédente.</li><li>Les modules droits peuvent être désactivés avec Neutre.</li><li>Les pistes reliées s’illuminent. Tu peux reprendre n’importe quelle pièce placée.</li><li>Vérifier montre les erreurs ; Indice place un module selon la solution enregistrée. Sans indice : 3 étoiles ; 1 indice : 2 ; 2 ou plus : 1. Afficher la solution ne donne aucune étoile. Annuler un déplacement ne récupère pas les indices déjà utilisés.</li></ul><p>Selon le niveau, le modèle indique des tracés complets, des contours, des portions de circuit ou seulement les bornes. Le plateau de jeu ne contient aucune pièce ni indice au départ.</p>');
+$('help').onclick=()=>modal('<h2>Comment jouer</h2><p>Le modèle à gauche est le défi. Le plateau de droite est vide au départ. Utilise toutes les pièces de ta réserve pour reproduire les indices du modèle. En multicolore, relie les bornes de même couleur. En monochrome, trouve toi-même les paires. Aucun circuit ne peut rester ouvert ni former une boucle isolée.</p><ul><li>Choisis un module, puis touche une case libre. Le premier carré du module (en haut, à gauche parmi les carrés de la première rangée) se place sur la case touchée.</li><li>Retouche le module sélectionné dans la réserve pour le tourner. Le bouton A → B change directement sa face. Tu peux aussi glisser un module, y compris du plateau vers la réserve.</li><li>Tourne le module ou passe de la face A à la face B : les nouveaux modules ont deux véritables tracés différents. Dans les anciens défis, la face B conserve la règle précédente.</li><li>Les modules droits peuvent être désactivés avec Neutre.</li><li>Les pistes reliées s’illuminent. Tu peux reprendre n’importe quelle pièce placée.</li><li>Vérifier montre les erreurs ; Indice révèle une pièce et sa case de départ, puis sa face et son orientation, puis la place. Tu peux aussi choisir de placer directement une pièce. Sans indice : 3 étoiles ; 1 indice : 2 ; 2 ou plus : 1. Afficher la solution ne donne aucune étoile. Annuler un déplacement ne récupère pas les indices déjà utilisés.</li></ul><p>Selon le niveau, le modèle indique des tracés complets, des contours, des portions de circuit ou seulement les bornes. Le plateau de jeu ne contient aucune pièce ni indice au départ.</p>');
 $('faceOptions').addEventListener('click',e=>{const b=e.target.closest('[data-face]');if(!b||selected==null||finished)return;const s=get(selected),f=+b.dataset.face;if(f===s.f)return;edit(()=>{const n={...s,f};if(n.x!=null&&!Engine.canPlace(level,states,n))n.x=n.y=null;Object.assign(s,n);});});
 $('quickFace').onclick=()=>change('f');$('rotate').onclick=()=>change('r');$('flip').onclick=()=>change('f');$('neutral').onclick=()=>change('n');
 $('remove').onclick=()=>{if(selected!=null&&!isFixed(selected)&&get(selected).x!=null)edit(()=>{get(selected).x=get(selected).y=null;});};
@@ -213,7 +247,13 @@ $('undo').onclick=()=>{if(!undoStack.length)return;const s=undoStack.pop();state
 $('check').onclick=()=>{showErrors=true;render();};
 $('replay').onclick=()=>modal('<h2>Recommencer ?</h2><p>La partie actuelle sera effacée. Les niveaux déjà réussis restent enregistrés.</p><div class="modal-actions"><button class="secondary" data-action="close">Annuler</button><button class="primary" data-action="reset">Recommencer</button></div>');
 $('solution').onclick=()=>modal('<h2>Afficher la solution ?</h2><p>Tous les modules seront placés. Ce niveau sera marqué comme terminé avec aide, sans étoile ni record personnel.</p><div class="modal-actions"><button class="secondary" data-action="close">Annuler</button><button class="primary" data-action="solve">Afficher</button></div>');
-$('hint').onclick=()=>modal('<h2>Utiliser un indice ?</h2><p>Un module sera placé correctement. '+(solutionSeen?'La solution a déjà été affichée : aucune étoile pour cette partie.':rating()>1?'Il restera '+(rating()-1)+' étoile'+(rating()-1>1?'s':'')+' possible'+(rating()-1>1?'s':'')+'.':'Tu garderas une étoile possible.')+'</p><div class="modal-actions"><button class="secondary" data-action="close">Annuler</button><button class="primary" data-action="givehint">Utiliser l’indice</button></div>');
+$('hint').onclick=()=>{
+ const next=currentHint()?hintStep+1:1;
+ const description=['La pièce à utiliser et sa case de départ seront surlignées en doré.','La bonne face et la bonne orientation seront préparées. Pose ensuite la pièce sur la case dorée.','La pièce sera placée à son emplacement exact.'][next-1];
+ const cost=rating()>1?'Il restera '+(rating()-1)+' étoile'+(rating()-1>1?'s':'')+'.':'Tu garderas une étoile possible.';
+ modal('<h2>Indice '+next+'/3</h2><p>'+description+'</p><p class="hint-cost">'+cost+'</p><div class="modal-actions"><button class="secondary" data-action="close">Annuler</button><button class="primary" data-action="givehint">'+(next===3?'Placer la pièce':'Révéler l’indice')+'</button></div>'+(next<3?'<button class="secondary direct-hint" data-action="directhint">Placer directement une pièce (1 indice)</button>':''));
+};
+
 $('tray').addEventListener('click',e=>{if(suppressClick)return;const b=e.target.closest('[data-id]');if(b){const id=+b.dataset.id;if(selected===id)change('r');else select(id);}});
 $('board').addEventListener('click',e=>{if(suppressClick)return;const b=e.target.closest('.cell');if(!b)return;if(b.dataset.id!=null){const id=+b.dataset.id;if(isFixed(id)){say('Ce module est fixé.');return;}select(id);}else if(selected!=null)place(selected,+b.dataset.x,+b.dataset.y);else say('Choisis d’abord un module disponible.');});
 function down(e){
