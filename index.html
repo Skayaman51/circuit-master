@@ -17,24 +17,24 @@
 </head>
 <body><main id="app">
 <header><div class="brand">STAR <span>LANE</span> 🏁</div><div class="pill" id="bankPill" aria-label="Étoiles récoltées">⭐ <span id="bank">0</span></div></header>
-<section class="page active" id="profiles"><div class="sectionHead"><h1>🏁 Qui joue ?</h1></div><div id="profileList" class="profileList"></div><form id="profileForm" class="setting"><h2>✨ Nouveau pilote</h2><label class="fieldLabel" for="playerName">Prénom ou pseudo</label><input id="playerName" maxlength="16" required placeholder="Ton prénom" autocomplete="off" spellcheck="false"><label class="fieldLabel">Choisis ton personnage</label><div class="avatars" id="avatars"></div><button class="btn primary" type="submit">Créer mon pilote</button><p id="profileError" role="status"></p></form><button class="btn" id="restoreProfiles">📂 Restaurer une sauvegarde</button><button class="btn updateCheck" id="updateProfiles">🔄 Vérifier la mise à jour</button><div class="foot">V1.8</div></section>
+<section class="page active" id="profiles"><div class="sectionHead"><h1>🏁 Qui joue ?</h1></div><div id="profileList" class="profileList"></div><form id="profileForm" class="setting"><h2>✨ Nouveau pilote</h2><label class="fieldLabel" for="playerName">Prénom ou pseudo</label><input id="playerName" maxlength="16" required placeholder="Ton prénom" autocomplete="off" spellcheck="false"><label class="fieldLabel">Choisis ton personnage</label><div class="avatars" id="avatars"></div><button class="btn primary" type="submit">Créer mon pilote</button><p id="profileError" role="status"></p></form><button class="btn" id="restoreProfiles">📂 Restaurer une sauvegarde</button><button class="btn updateCheck" id="updateProfiles">🔄 Vérifier la mise à jour</button><div class="foot">V1.8.1</div></section>
 <section class="page" id="home"><button class="profileSwitch" id="profilesBtn"><span id="currentAvatar"></span><span id="currentName"></span><span class="switchText">Changer ↔</span></button>
 <div class="hero"><canvas id="hero" width="600" height="380" aria-hidden="true"></canvas><div class="heroText">STAR<span>LANE</span></div></div>
 <button class="btn primary" id="play"><span class="ico">▶</span> JOUER</button>
 <button class="btn green" id="free"><span class="ico">🌈</span> Balade</button>
 <div class="two"><button class="btn" id="levelsBtn"><span class="ico">🏁</span> Niveaux</button><button class="btn" id="garageBtn"><span class="ico">🚗</span> Garage</button></div>
 <div class="two"><button class="btn" id="albumBtn">🃏 Album</button><button class="btn" id="trophiesBtn">🏆 Trophées</button></div><button class="btn" id="settingsBtn"><span class="ico">⚙️</span> Réglages</button>
-<div class="foot">V1.8</div></section>
+<div class="foot">V1.8.1</div></section>
 <section class="page" id="levels"><div class="sectionHead stickyBack"><button class="small back" aria-label="Retour à l’accueil">←</button><h1>🏁 Niveaux</h1></div><div id="levelList" class="levels"></div></section>
 <section class="page" id="garage"><div class="sectionHead stickyBack"><button class="small back" aria-label="Retour à l’accueil">←</button><h1>🚘 Mon garage</h1></div><p id="garageCount" class="garageCount"></p><div id="carList" class="cars"></div><p class="foot">Récolte des étoiles pour débloquer de nouvelles voitures !</p></section>
-<section class="page" id="album"><div class="sectionHead stickyBack"><button class="small back" aria-label="Retour">←</button><h1>🃏 Mon album</h1></div><p class="garageCount" id="albumCount"></p><p class="foot">Une carte par niveau réussi à trois étoiles. Aucun doublon !</p><div id="albumList" class="albumGrid"></div></section><section class="page" id="trophies"><div class="sectionHead stickyBack"><button class="small back" aria-label="Retour">←</button><h1>🏆 Trophées</h1></div><p class="garageCount" id="trophyCount"></p><div id="trophyList"></div></section><section class="page" id="settings"><div class="sectionHead stickyBack"><button class="small back" aria-label="Retour à l’accueil">←</button><h1>⚙️ Réglages</h1></div><div class="setting"><h2>Vitesse</h2><div class="choices" id="speedChoices"></div><p>La vitesse lente est idéale pour commencer.</p></div><div class="setting"><h2>🔊 Bruitages</h2><div class="choices"><button class="choice" id="soundOn">Activés</button><button class="choice" id="soundOff">Coupés</button></div></div><div class="setting"><h2>🗣️ Voix de victoire</h2><div class="choices"><button class="choice" id="voiceOn">Activée</button><button class="choice" id="voiceOff">Coupée</button><button class="choice" id="voiceTest">Tester</button></div><p>« Bravo » suivi du prénom du pilote. Indépendant des bruitages.</p></div><div class="setting"><h2>Mon personnage</h2><div id="changeAvatars" class="avatars"></div></div><div class="setting"><h2>Progression</h2><p id="stat"></p><button class="btn" id="backupProfiles">💾 Sauvegarder les profils</button><button class="btn" id="restoreSettings">📂 Restaurer une sauvegarde</button></div><button class="btn updateCheck" id="updateSettings">🔄 Vérifier la mise à jour</button><div class="foot">V1.8</div></section>
+<section class="page" id="album"><div class="sectionHead stickyBack"><button class="small back" aria-label="Retour">←</button><h1>🃏 Mon album</h1></div><p class="garageCount" id="albumCount"></p><p class="foot">Une carte par niveau réussi à trois étoiles. Aucun doublon !</p><div id="albumList" class="albumGrid"></div></section><section class="page" id="trophies"><div class="sectionHead stickyBack"><button class="small back" aria-label="Retour">←</button><h1>🏆 Trophées</h1></div><p class="garageCount" id="trophyCount"></p><div id="trophyList"></div></section><section class="page" id="settings"><div class="sectionHead stickyBack"><button class="small back" aria-label="Retour à l’accueil">←</button><h1>⚙️ Réglages</h1></div><div class="setting"><h2>Vitesse</h2><div class="choices" id="speedChoices"></div><p>La vitesse lente est idéale pour commencer.</p></div><div class="setting"><h2>🔊 Bruitages</h2><div class="choices"><button class="choice" id="soundOn">Activés</button><button class="choice" id="soundOff">Coupés</button></div></div><div class="setting"><h2>🗣️ Voix de victoire</h2><div class="choices"><button class="choice" id="voiceOn">Activée</button><button class="choice" id="voiceOff">Coupée</button><button class="choice" id="voiceTest">Tester</button></div><p>« Bravo » suivi du prénom du pilote. Indépendant des bruitages.</p></div><div class="setting"><h2>Mon personnage</h2><div id="changeAvatars" class="avatars"></div></div><div class="setting"><h2>Progression</h2><p id="stat"></p><button class="btn" id="backupProfiles">💾 Sauvegarder les profils</button><button class="btn" id="restoreSettings">📂 Restaurer une sauvegarde</button></div><button class="btn updateCheck" id="updateSettings">🔄 Vérifier la mise à jour</button><div class="foot">V1.8.1</div></section>
 <section class="page" id="game">
 <div class="gameTop"><button class="small" id="pause" aria-label="Pause">Ⅱ</button><div class="gameTitle" id="gameTitle"></div><div class="gameScore"><div>⭐ <span id="score">0</span></div><div id="lives" class="lives" role="status" aria-label="3 vies"><span>♥♥♥</span></div></div></div>
 <div class="progress" id="progress"><div id="progressFill"></div></div>
 <div class="gameLayout"><div class="roadFrame"><div id="bonusHud" class="bonusHud" aria-live="off"></div><canvas id="road" aria-label="Route à trois voies"></canvas><div class="overlay" id="overlay" hidden><div class="dialog" id="dialog"></div></div></div>
 <div class="controls"><button class="drive" id="left" aria-label="Gauche">⬅</button><button class="drive horn" id="horn" aria-label="Klaxon">📣</button><button class="drive" id="right" aria-label="Droite">➡</button></div></div>
 </section>
-</main><input type="file" id="backupInput" accept="application/json,.json" hidden><div class="updateNotice" id="updateNotice" hidden><span>Nouvelle version disponible !</span><button id="applyUpdate" class="small">Actualiser</button></div><div class="toast" id="toast" role="status" hidden></div>
+</main><input type="file" id="backupInput" accept="application/json,.json" hidden><div class="updateNotice" id="updateNotice" hidden><span id="updateMessage">Nouvelle version disponible !</span><button id="applyUpdate" class="small">Actualiser</button></div><div class="toast" id="toast" role="status" hidden></div>
 <div id="cardDetail" class="cardDetail" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden></div><script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -101,7 +101,11 @@ function validProgress(d){let a={...defaults,...d};a.bank=Math.max(0,Math.floor(
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(d?.profiles)){profiles=d.profiles.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&p.name.trim()).map(p=>({id:p.id,name:p.name.trim().slice(0,16),avatar:AVATARS[p.avatar]?p.avatar:0,progress:validProgress(p.progress)}));}}catch(e){}
 function currentProfile(){return profiles.find(p=>p.id===activeId)}
 function save(){const p=currentProfile();if(p)p.progress=saved;try{localStorage.setItem(KEY,JSON.stringify({profiles}))}catch(e){}$('bank').textContent=saved.bank}
-let screen='profiles',game=null,raf=0,last=0,toastTimer=0,updateReady=false,swReg=null;
+const APP_VERSION='1.8.1';
+let screen='profiles',game=null,raf=0,last=0,toastTimer=0,updateReady=false,swReg=null,targetVersion=null,updateCheckInFlight=null,lastUpdateCheck=0,autoUpdateTimer=0,reloading=false;
+const onlineBuild=location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname);
+const bootURL=new URL(location.href);
+if(bootURL.searchParams.get('slr_build')===APP_VERSION){bootURL.searchParams.delete('slr_build');bootURL.searchParams.delete('slr_refresh');try{history.replaceState(null,'',bootURL.href)}catch(e){}}
 function show(id){if(id!=='profiles'&&!currentProfile())id='profiles';cancelAnimationFrame(raf);raf=0;if(id!=='game')game=null;screen=id;updateNoticeState();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));$('app').classList.toggle('playing',id==='game');$('overlay').hidden=true;$('bankPill').hidden=id==='profiles';$('bankPill').style.display=id==='profiles'?'none':'';save();if(id==='home'){const p=currentProfile();$('currentAvatar').textContent=AVATARS[p.avatar];$('currentName').textContent=p.name;drawHero()}if(id==='profiles')renderProfiles();if(id==='levels')renderLevels();if(id==='garage')renderGarage();if(id==='settings')renderSettings();if(id==='album')renderAlbum();if(id==='trophies')renderTrophies();window.scrollTo(0,0)}
 function selectProfile(id){cancelVoice();save();const p=profiles.find(x=>x.id===id);if(!p)return;activeId=p.id;saved=p.progress;show('home')}
 function renderAvatars(){$('avatars').innerHTML='';AVATARS.forEach((v,i)=>{let b=document.createElement('button');b.type='button';b.className='avatarChoice'+(i===selectedAvatar?' on':'');b.textContent=v;b.setAttribute('aria-label',AVATAR_NAMES[i]);b.setAttribute('aria-pressed',String(i===selectedAvatar));b.onclick=()=>{selectedAvatar=i;renderAvatars()};$('avatars').append(b)})}
@@ -264,14 +268,75 @@ if(g.n&&g.duration-g.time<approach){let y=py+(g.time-g.duration)*travel;let size
 let x=laneX(g.pos);if(g.shield||g.effects.ghost>0||g.effects.turbo>0)ellipse(ctx,x,py,34*scale,48*scale,g.effects.turbo>0?'#ffd55c88':'#70dfff88');if(g.effects.water>0){ctx.strokeStyle='#7ce8ffbb';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x,py-30*scale);ctx.lineTo(x,Math.max(0,py-125*scale));ctx.stroke()}if(g.flash>0){ellipse(ctx,x,py,28*scale,42*scale,'#ffb3a5a0');if(g.n){ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.fillStyle='#e94d59';ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.strokeText('-1 ♥',x,py-48*scale);ctx.fillText('-1 ♥',x,py-48*scale)}}car(ctx,x,py,scale,CARS[saved.car],Math.max(-.18,Math.min(.18,(g.lane-g.pos)*.22)));if(g.honk>0){ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.strokeStyle='#173b59';ctx.lineWidth=4;ctx.strokeText('POUET !',x,py-48*scale);ctx.fillText('POUET !',x,py-48*scale)}
 for(let p of g.fx){ctx.globalAlpha=Math.min(1,p.life*2);round(ctx,p.x,p.y,p.size,p.size,1,p.color)}ctx.globalAlpha=1;
 }
-function updateNoticeState(){const n=$('updateNotice');n.hidden=!updateReady||screen==='game'}
-function markUpdate(){updateReady=true;updateNoticeState()}
-function applyUpdate(){if(screen==='game')return;save();location.reload()}
-async function checkUpdate(){if(!swReg){toast('Mises à jour disponibles sur la version en ligne.');return}try{await swReg.update();if(swReg.installing){toast('Téléchargement de la mise à jour…')}else if(swReg.waiting||updateReady){markUpdate();toast('Nouvelle version : actualise dès qu’elle est prête.')}else{toast('Vérification terminée.');applyUpdate()}}catch(e){toast('Connexion indisponible. Réessaie plus tard.')}}
-$('updateProfiles').onclick=checkUpdate;$('updateSettings').onclick=checkUpdate;$('applyUpdate').onclick=applyUpdate;
+function updateNoticeState(){
+ const n=$('updateNotice');n.hidden=!updateReady||screen==='game';
+ $('updateMessage').textContent=targetVersion?'Version '+targetVersion+' disponible !':'Nouvelle version disponible !';
+ clearTimeout(autoUpdateTimer);
+ // No forced reload in a race, garage, album, settings, or other active screen.
+ if(targetVersion&&['home','profiles'].includes(screen)&&!reloading){
+   const attempted=new URL(location.href).searchParams.get('slr_build');
+   if(attempted!==targetVersion)autoUpdateTimer=setTimeout(()=>{if(['home','profiles'].includes(screen))applyUpdate()},1200);
+ }
+}
+function markUpdate(version){if(version&&version!==APP_VERSION)targetVersion=version;updateReady=true;updateNoticeState()}
+function applyUpdate(){
+ if(screen==='game'||reloading||!onlineBuild)return;
+ save();reloading=true;clearTimeout(autoUpdateTimer);
+ const url=new URL(location.href);url.searchParams.set('slr_refresh',Date.now().toString());
+ if(targetVersion)url.searchParams.set('slr_build',targetVersion);
+ else url.searchParams.delete('slr_build');
+ location.replace(url.href);
+}
+async function checkUpdate(manual=true){
+ if(!onlineBuild){if(manual)toast('Mises à jour disponibles sur la version en ligne.');return}
+ if(updateCheckInFlight){if(manual){await updateCheckInFlight;if(!reloading){lastUpdateCheck=0;updateCheckInFlight=null;return checkUpdate(true)}}return}
+ if(!manual&&Date.now()-lastUpdateCheck<10000)return;
+ lastUpdateCheck=Date.now();
+ updateCheckInFlight=(async()=>{
+   let online=false;
+   // Separate version endpoint, with a unique URL to bypass stale HTTP/PWA caches.
+   const workerCheck=swReg?swReg.update().catch(()=>{}):Promise.resolve();
+   try{
+     const url=new URL('./version.json',location.href);url.searchParams.set('t',Date.now().toString());
+     const res=await fetch(url.href,{cache:'no-store'});
+     if(!res.ok)throw Error('version indisponible');
+     const data=await res.json();
+     if(typeof data.version!=='string'||!/^\d+\.\d+\.\d+$/.test(data.version))throw Error('version invalide');
+     online=true;
+     if(data.version!==APP_VERSION)markUpdate(data.version);
+   }catch(e){}
+   await workerCheck;
+   if(swReg?.waiting){swReg.waiting.postMessage({type:'SKIP_WAITING'});markUpdate()}
+   if(manual){
+     if(updateReady||online){toast(updateReady?'Actualisation du jeu…':'Vérification terminée. Actualisation…');applyUpdate()}
+     else toast('Connexion indisponible. Réessaie plus tard.');
+   }
+ })();
+ try{await updateCheckInFlight}finally{updateCheckInFlight=null}
+}
+$('updateProfiles').onclick=()=>checkUpdate(true);$('updateSettings').onclick=()=>checkUpdate(true);$('applyUpdate').onclick=applyUpdate;
 function backupAll(){save();try{const data=JSON.stringify({format:'star-lane-racing-profiles',version:1,profiles},null,2);const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Star_Lane_Racing_sauvegarde.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(e){toast('Impossible de créer la sauvegarde.')}}
 function mergeBackup(d){if(d?.format!=='star-lane-racing-profiles'||!Array.isArray(d.profiles))throw Error('Sauvegarde invalide');const list=d.profiles.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&p.name.trim());if(!list.length)throw Error('Aucun profil');for(const p of list){const name=p.name.trim().slice(0,16),progress=validProgress(p.progress),existing=profiles.find(x=>x.id===p.id)||profiles.find(x=>x.name.toLocaleLowerCase()===name.toLocaleLowerCase());if(existing){const old=existing.progress;old.bank=Math.max(old.bank,progress.bank);old.unlocked=Math.max(old.unlocked,progress.unlocked);for(const n of Object.keys(progress.best))old.best[n]=Math.max(old.best[n]||0,progress.best[n]);if(existing.id===activeId)saved=old}else profiles.push({id:p.id,name,avatar:AVATARS[p.avatar]?p.avatar:0,progress})}save();show(screen==='settings'?'settings':'profiles')}
 $('backupProfiles').onclick=backupAll;$('restoreProfiles').onclick=$('restoreSettings').onclick=()=>$('backupInput').click();$('backupInput').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1000000)throw Error('Fichier trop grand');mergeBackup(JSON.parse(await f.text()));toast('Sauvegarde restaurée !')}catch(e){toast('Sauvegarde non reconnue.')}finally{e.target.value=''}});
 show('profiles');
-if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){if('serviceWorker'in navigator){let hadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)markUpdate();hadController=true});window.addEventListener('load',async()=>{try{swReg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});if(swReg.waiting)markUpdate();swReg.addEventListener('updatefound',()=>{const worker=swReg.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)markUpdate()})});swReg.update().catch(()=>{})}catch(e){}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}}
+if(onlineBuild){
+ if('serviceWorker'in navigator){
+   let hadController=!!navigator.serviceWorker.controller;
+   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController){markUpdate();checkUpdate(false)}hadController=true});
+   window.addEventListener('load',async()=>{
+     try{
+       swReg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+       if(swReg.waiting){swReg.waiting.postMessage({type:'SKIP_WAITING'});markUpdate()}
+       swReg.addEventListener('updatefound',()=>{const worker=swReg.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller){markUpdate();worker.postMessage({type:'SKIP_WAITING'})}})});
+     }catch(e){}
+     swReg?.update().catch(()=>{});checkUpdate(false);
+   });
+ }else window.addEventListener('load',()=>checkUpdate(false));
+ const recheck=()=>{if(!document.hidden)checkUpdate(false)};
+ document.addEventListener('visibilitychange',recheck);
+ window.addEventListener('pageshow',recheck);
+ window.addEventListener('focus',recheck);
+ window.addEventListener('online',recheck);
+ setInterval(()=>{if(!document.hidden)checkUpdate(false)},30000);
+}
 </script></body></html>

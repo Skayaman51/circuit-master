@@ -41,3 +41,11 @@ V1.7 — ALBUM ET BONUS
 • Sauvegarder les profils avant mise à jour ; ne pas désinstaller l'application.
 
 V1.8 : 100 illustrations originales WebP intégrées, fiches, effet holographique et animation. Identifiants et sauvegardes inchangés.
+
+V1.8.1 — CORRECTIF DE MISE À JOUR
+• Déposez les sept fichiers à la racine du dépôt, notamment sw.js et version.json.
+• Commit : V1.8.1 - Fix automatic PWA updates
+• Ne désinstallez pas le jeu. Depuis l'ancienne version, exportez une sauvegarde, puis utilisez « Vérifier la mise à jour » dans les réglages ou l'écran des profils après le déploiement.
+• Les nouvelles versions vérifient version.json au démarrage, au retour au premier plan et périodiquement. Actualisation automatique à l'accueil ou à l'écran des profils, jamais pendant une course.
+• Pour les versions suivantes : modifier APP_VERSION, l'affichage, version.json et CACHE dans sw.js.
+• La clé de stockage, l'identité PWA et les cartes restent inchangées.
