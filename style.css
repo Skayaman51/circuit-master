@@ -240,3 +240,38 @@ body{background:radial-gradient(ellipse at 18% 0,#214b48 0,transparent 52%),radi
  .tools{margin-top:2px}.tools button{height:35px;min-height:35px;gap:1px}
  .assist button,.board-actions button{height:33px;min-height:33px}
 }
+
+/* V1.6 — records, virtual wallet and a compact help menu. */
+.coin{color:#f9c95e;font-weight:750;white-space:nowrap}
+.home-wallet{font-size:13px;margin-top:8px}
+#recordBtn{border:0;background:transparent;color:inherit;padding:0;min-width:0;line-height:1;cursor:pointer}
+#recordBtn strong{font-variant-numeric:tabular-nums;text-decoration:underline;text-decoration-color:#8ba3ab;text-underline-offset:3px}
+#hint{color:#f9c95e}
+.aid-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.aid-head h2{padding:0}
+.aid-list{display:grid;gap:7px;margin:12px 0}
+.aid-item{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px;padding:12px;border:1px solid #45606b;border-radius:10px;background:#1a303c;color:var(--text);min-height:60px}
+.aid-item span{display:grid;gap:4px}.aid-item small{font-size:11px;color:#acc3cd}.aid-item b{color:#f9c95e;white-space:nowrap;font-size:15px}
+.aid-note,.peek-note{font-size:11px!important;color:#a9c2c9!important;margin-top:10px}
+.solution-cell{background:hsl(var(--piece-tint) 24% 22%)}.solution-cell.guide:after{border-color:#dbe9ed}
+.solution-id{position:absolute;top:2px;left:2px;font-size:clamp(7px,2.1vw,10px);font-weight:800;color:#fff;text-shadow:0 1px 3px #000;z-index:2;line-height:1}
+.win-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.win-stats div{display:grid;gap:4px;text-align:center;background:#1b3341;padding:8px 3px;border-radius:8px}.win-stats small{color:#adc4cd;font-size:11px}.win-stats strong{font-size:18px}
+.win-reward{display:grid;gap:3px;background:#342e20;border:1px solid #78643b;color:#f9c95e;padding:10px;border-radius:10px;margin-bottom:12px}.win-reward small{font-size:11px;color:#e3c88a}
+.record-label{font-size:12px;display:block;margin:10px 0 5px}
+.record-entry{display:flex;gap:6px;margin-bottom:10px}.record-entry input{min-width:0;flex:1;background:#0e1e28;color:#fff;border:1px solid #536e77;border-radius:8px;padding:8px;font:inherit;font-size:16px}
+.podium{display:grid;gap:2px;margin:8px 0}.podium-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;background:#1b303a;border-radius:6px;font-size:13px}.podium-row span{overflow-wrap:anywhere;min-width:0}.podium-row strong{white-space:nowrap;font-variant-numeric:tabular-nums;color:#f9c95e}
+.replay-actions{margin-top:7px}
+@media (max-width:850px) and (orientation:portrait){
+ .play{grid-template-columns:minmax(0,1fr) clamp(92px,27vw,112px)}
+ .reference .board-title{font-size:9px;min-height:0;line-height:10px;text-align:center;justify-content:center;margin:0 0 2px}
+ .reference .zoom-label{display:none}
+ .reference .model-wrap{padding:2px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:5px}
+ .stats>div:nth-child(2){border:0}
+ .stats strong{font-size:15px}.stats span{font-size:8px}
+ .rating-bar{font-size:10px;justify-content:space-between;gap:4px}
+ #ratingLabel,.working .board-title span{display:none}
+ #wallet{font-size:11px}
+ .board-actions{gap:4px}.board-actions button{min-width:0;flex:1;font-size:11px;padding:3px 1px}
+ .aid-item{min-height:50px;padding:9px}
+}
+@media (max-width:850px) and (orientation:portrait){#model{margin-inline:auto}.reference{overflow:visible}}
