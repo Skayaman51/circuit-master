@@ -1,0 +1,1002 @@
+[
+  {
+    "id": 301,
+    "number": 1,
+    "campaign": "color",
+    "pieces": 4,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 5
+  },
+  {
+    "id": 302,
+    "number": 2,
+    "campaign": "color",
+    "pieces": 4,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 5
+  },
+  {
+    "id": 503,
+    "number": 3,
+    "campaign": "color",
+    "pieces": 5,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 6
+  },
+  {
+    "id": 504,
+    "number": 4,
+    "campaign": "color",
+    "pieces": 3,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 4
+  },
+  {
+    "id": 505,
+    "number": 5,
+    "campaign": "color",
+    "pieces": 5,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 6
+  },
+  {
+    "id": 506,
+    "number": 6,
+    "campaign": "color",
+    "pieces": 5,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 6
+  },
+  {
+    "id": 507,
+    "number": 7,
+    "campaign": "color",
+    "pieces": 4,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 5
+  },
+  {
+    "id": 508,
+    "number": 8,
+    "campaign": "color",
+    "pieces": 5,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 6
+  },
+  {
+    "id": 509,
+    "number": 9,
+    "campaign": "color",
+    "pieces": 5,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 6
+  },
+  {
+    "id": 510,
+    "number": 10,
+    "campaign": "color",
+    "pieces": 6,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 303,
+    "number": 11,
+    "campaign": "color",
+    "pieces": 5,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 6
+  },
+  {
+    "id": 304,
+    "number": 12,
+    "campaign": "color",
+    "pieces": 5,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 6
+  },
+  {
+    "id": 513,
+    "number": 13,
+    "campaign": "color",
+    "pieces": 6,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 514,
+    "number": 14,
+    "campaign": "color",
+    "pieces": 6,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 515,
+    "number": 15,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 516,
+    "number": 16,
+    "campaign": "color",
+    "pieces": 6,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 517,
+    "number": 17,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 518,
+    "number": 18,
+    "campaign": "color",
+    "pieces": 6,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 519,
+    "number": 19,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 520,
+    "number": 20,
+    "campaign": "color",
+    "pieces": 6,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 305,
+    "number": 21,
+    "campaign": "color",
+    "pieces": 6,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 306,
+    "number": 22,
+    "campaign": "color",
+    "pieces": 6,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 523,
+    "number": 23,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 524,
+    "number": 24,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 525,
+    "number": 25,
+    "campaign": "color",
+    "pieces": 9,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 10
+  },
+  {
+    "id": 526,
+    "number": 26,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 527,
+    "number": 27,
+    "campaign": "color",
+    "pieces": 8,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 9
+  },
+  {
+    "id": 528,
+    "number": 28,
+    "campaign": "color",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 9
+  },
+  {
+    "id": 529,
+    "number": 29,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 530,
+    "number": 30,
+    "campaign": "color",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 9
+  },
+  {
+    "id": 307,
+    "number": 31,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 14
+  },
+  {
+    "id": 308,
+    "number": 32,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 19
+  },
+  {
+    "id": 533,
+    "number": 33,
+    "campaign": "color",
+    "pieces": 8,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 9
+  },
+  {
+    "id": 534,
+    "number": 34,
+    "campaign": "color",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 9
+  },
+  {
+    "id": 535,
+    "number": 35,
+    "campaign": "color",
+    "pieces": 9,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 10
+  },
+  {
+    "id": 536,
+    "number": 36,
+    "campaign": "color",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 9
+  },
+  {
+    "id": 537,
+    "number": 37,
+    "campaign": "color",
+    "pieces": 9,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 10
+  },
+  {
+    "id": 538,
+    "number": 38,
+    "campaign": "color",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 9
+  },
+  {
+    "id": 539,
+    "number": 39,
+    "campaign": "color",
+    "pieces": 9,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 10
+  },
+  {
+    "id": 540,
+    "number": 40,
+    "campaign": "color",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 9
+  },
+  {
+    "id": 309,
+    "number": 41,
+    "campaign": "color",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 30
+  },
+  {
+    "id": 310,
+    "number": 42,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 12
+  },
+  {
+    "id": 543,
+    "number": 43,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 20
+  },
+  {
+    "id": 544,
+    "number": 44,
+    "campaign": "color",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 19
+  },
+  {
+    "id": 545,
+    "number": 45,
+    "campaign": "color",
+    "pieces": 8,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 271
+  },
+  {
+    "id": 546,
+    "number": 46,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 96
+  },
+  {
+    "id": 547,
+    "number": 47,
+    "campaign": "color",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 10
+  },
+  {
+    "id": 548,
+    "number": 48,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 16
+  },
+  {
+    "id": 549,
+    "number": 49,
+    "campaign": "color",
+    "pieces": 9,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 35
+  },
+  {
+    "id": 550,
+    "number": 50,
+    "campaign": "color",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 15
+  },
+  {
+    "id": 401,
+    "number": 1,
+    "campaign": "mono",
+    "pieces": 4,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 5
+  },
+  {
+    "id": 402,
+    "number": 2,
+    "campaign": "mono",
+    "pieces": 3,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 4
+  },
+  {
+    "id": 603,
+    "number": 3,
+    "campaign": "mono",
+    "pieces": 6,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 604,
+    "number": 4,
+    "campaign": "mono",
+    "pieces": 6,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 605,
+    "number": 5,
+    "campaign": "mono",
+    "pieces": 6,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 606,
+    "number": 6,
+    "campaign": "mono",
+    "pieces": 6,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 607,
+    "number": 7,
+    "campaign": "mono",
+    "pieces": 5,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 6
+  },
+  {
+    "id": 608,
+    "number": 8,
+    "campaign": "mono",
+    "pieces": 6,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 609,
+    "number": 9,
+    "campaign": "mono",
+    "pieces": 6,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 610,
+    "number": 10,
+    "campaign": "mono",
+    "pieces": 6,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 403,
+    "number": 11,
+    "campaign": "mono",
+    "pieces": 5,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 6
+  },
+  {
+    "id": 404,
+    "number": 12,
+    "campaign": "mono",
+    "pieces": 5,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 6
+  },
+  {
+    "id": 613,
+    "number": 13,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 614,
+    "number": 14,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 615,
+    "number": 15,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 616,
+    "number": 16,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 617,
+    "number": 17,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 618,
+    "number": 18,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 619,
+    "number": 19,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 620,
+    "number": 20,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 405,
+    "number": 21,
+    "campaign": "mono",
+    "pieces": 6,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 406,
+    "number": 22,
+    "campaign": "mono",
+    "pieces": 6,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 7
+  },
+  {
+    "id": 623,
+    "number": 23,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 624,
+    "number": 24,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 9
+  },
+  {
+    "id": 625,
+    "number": 25,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 626,
+    "number": 26,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 9
+  },
+  {
+    "id": 627,
+    "number": 27,
+    "campaign": "mono",
+    "pieces": 9,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 10
+  },
+  {
+    "id": 628,
+    "number": 28,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 9
+  },
+  {
+    "id": 629,
+    "number": 29,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 12
+  },
+  {
+    "id": 630,
+    "number": 30,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 9
+  },
+  {
+    "id": 407,
+    "number": 31,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 16
+  },
+  {
+    "id": 408,
+    "number": 32,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 20
+  },
+  {
+    "id": 633,
+    "number": 33,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 12
+  },
+  {
+    "id": 634,
+    "number": 34,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 17
+  },
+  {
+    "id": 635,
+    "number": 35,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 12
+  },
+  {
+    "id": 636,
+    "number": 36,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 8
+  },
+  {
+    "id": 637,
+    "number": 37,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 11
+  },
+  {
+    "id": 638,
+    "number": 38,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 10
+  },
+  {
+    "id": 639,
+    "number": 39,
+    "campaign": "mono",
+    "pieces": 9,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 19
+  },
+  {
+    "id": 640,
+    "number": 40,
+    "campaign": "mono",
+    "pieces": 9,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 14
+  },
+  {
+    "id": 409,
+    "number": 41,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 39
+  },
+  {
+    "id": 410,
+    "number": 42,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 23
+  },
+  {
+    "id": 643,
+    "number": 43,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 36
+  },
+  {
+    "id": 644,
+    "number": 44,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 1,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 115
+  },
+  {
+    "id": 645,
+    "number": 45,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 36
+  },
+  {
+    "id": 646,
+    "number": 46,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 45
+  },
+  {
+    "id": 647,
+    "number": 47,
+    "campaign": "mono",
+    "pieces": 7,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 51
+  },
+  {
+    "id": 648,
+    "number": 48,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 80
+  },
+  {
+    "id": 649,
+    "number": 49,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 3,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 24
+  },
+  {
+    "id": 650,
+    "number": 50,
+    "campaign": "mono",
+    "pieces": 8,
+    "circuits": 2,
+    "solutions": 1,
+    "aborted": false,
+    "nodes": 32
+  }
+]

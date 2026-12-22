@@ -188,3 +188,11 @@ body{background:radial-gradient(ellipse at 18% 0,#214b48 0,transparent 52%),radi
 .mono .mode-icon i{background:#f9c95e;box-shadow:0 0 8px #f9c95e66}
 .cell.lit{background:var(--lit-bg,#1b3c38)}
 .cell.lit .trace{filter:drop-shadow(0 0 4px var(--circuit-glow,#65f0cb77))}
+/* V1.5: safe area and persistent dialog close control. */
+@media (max-width:850px) and (orientation:portrait){
+ .shell{height:100svh;height:100dvh;padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
+ dialog{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 12px) 0 calc(env(safe-area-inset-bottom,0px) + 12px);margin:auto;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px);overflow:hidden}
+ .dialog-body{display:flex;flex-direction:column;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 26px);padding:10px 12px 12px;min-height:0}
+ .dialog-body .close{position:static;align-self:flex-end;flex:none;min-height:38px;margin-bottom:4px;z-index:2}
+ #modalContent{overflow-y:auto;min-height:0;overscroll-behavior:contain}
+}

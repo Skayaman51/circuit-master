@@ -63,8 +63,9 @@ function clock(){
  const n=Date.now();if(!finished&&!document.hidden&&!homeOpen&&!$("modal").open)elapsed+=Math.max(0,Math.min(5,(n-lastTick)/1000));
  lastTick=n;const s=Math.floor(elapsed);$('time').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 }
+function wizardUnlocked(){return LEVELS.filter(l=>campaign(l)!=='wizard').length===100&&LEVELS.filter(l=>campaign(l)!=='wizard').every(l=>data.levels[l.id]?.completed);}
 function load(id){
- if(!LEVELS.some(l=>l.id===id&&campaign(l)!=='wizard'))id=301;
+ if(!LEVELS.some(l=>l.id===id&&(campaign(l)!=='wizard'||wizardUnlocked())))id=301;
  hideHome();
  level=LEVELS.find(l=>l.id===id)||LEVELS[0]; const d=data.levels[level.id]||{};
  states=Engine.initial(level); if(Array.isArray(d.states)&&d.states.length===level.pieces.length&&d.states.every((s,i)=>s.id===level.pieces[i].id&&Number.isInteger(s.r)&&s.r>=0&&s.r<4&&[0,1,2].includes(s.f)&&(s.f!==2||piece(s.id).neutral)&&(s.x===null||Number.isInteger(s.x)&&Number.isInteger(s.y)))&&!Engine.grid(level,d.states).error)states=copy(d.states);
@@ -192,7 +193,7 @@ function hint(direct=false){
  Object.assign(get(target.id),target);selected=target.id;});
  if(!finished)say('✦ M'+(target.id+1)+' placé correctement.','hint-status');
 }
-function modal(html){$('modalContent').innerHTML=html;if(!$('modal').open)$('modal').showModal();}
+function modal(html){$('modalContent').innerHTML=html;$('modalContent').scrollTop=0;if(!$('modal').open)$('modal').showModal();}
 function close(){$('modal').close();}
 function campaignStats(key){
  const list=groupLevels(key);
@@ -201,7 +202,7 @@ function campaignStats(key){
 function renderHome(){
  const a=campaignStats('color'),b=campaignStats('mono'),resume=finished&&nextLevel()?nextLevel():level;
  const cards=[['color',a,'Multicolore','Relie les couleurs correspondantes.'],['mono',b,'Monochrome','Une seule couleur, à toi de trouver les connexions.']];
- $('homeScreen').innerHTML='<div class="home-hero"><div class="home-art" aria-hidden="true"><i></i><i></i><i></i><i></i><span>⚡</span></div><div class="eyebrow">CIRCUIT MASTER</div><h2>À toi de connecter.</h2><p>20 défis de test · 12 pièces</p><div class="home-score"><strong>★ '+(a.stars+b.stars)+' / 60</strong><span>'+(a.done+b.done)+' / 20 réussis</span></div><div class="progress-track"><div style="width:'+((a.stars+b.stars)*100/60)+'%"></div></div></div><button class="primary resume" data-resume="1">▶ '+(resume.id!==level.id?'Continuer':moves?'Reprendre':'Jouer')+' · '+GROUP_NAMES[campaign(resume)]+' '+displayNumber(resume)+'</button><div class="home-campaigns">'+cards.map(([k,d,title,desc])=>'<button class="mode-card '+k+'" data-home-mode="'+k+'"><span class="mode-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="mode-info"><strong>'+title+'</strong><span>'+desc+'</span><span class="mode-progress">'+d.done+' / '+d.total+' · ★ '+d.stars+' / '+d.total*3+'</span></span><span class="mode-arrow">›</span></button>').join('')+'</div><div class="home-catalogue"><button class="secondary" data-catalogue="1">▦ Catalogue des 12 pièces</button><button class="secondary" data-home-mode="wizard">🔒 Wizard · Bonus à venir</button></div>';
+ $('homeScreen').innerHTML='<div class="home-hero"><div class="home-art" aria-hidden="true"><i></i><i></i><i></i><i></i><span>⚡</span></div><div class="eyebrow">CIRCUIT MASTER</div><h2>À toi de connecter.</h2><p>100 défis · 12 pièces</p><div class="home-score"><strong>★ '+(a.stars+b.stars)+' / 300</strong><span>'+(a.done+b.done)+' / 100 réussis</span></div><div class="progress-track"><div style="width:'+((a.stars+b.stars)*100/300)+'%"></div></div></div><button class="primary resume" data-resume="1">▶ '+(resume.id!==level.id?'Continuer':moves?'Reprendre':'Jouer')+' · '+GROUP_NAMES[campaign(resume)]+' '+displayNumber(resume)+'</button><div class="home-campaigns">'+cards.map(([k,d,title,desc])=>'<button class="mode-card '+k+'" data-home-mode="'+k+'"><span class="mode-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="mode-info"><strong>'+title+'</strong><span>'+desc+'</span><span class="mode-progress">'+d.done+' / '+d.total+' · ★ '+d.stars+' / '+d.total*3+'</span></span><span class="mode-arrow">›</span></button>').join('')+'</div><div class="home-catalogue"><button class="secondary" data-catalogue="1">▦ Catalogue des 12 pièces</button><button class="secondary" data-home-mode="wizard">'+(wizardUnlocked()?'⚡ Wizard · Bonus débloqué':'🔒 Wizard · Bonus à débloquer')+'</button></div>';
 }
 function showHome(){
  if($('modal').open)close();save();homeOpen=true;$('appShell').classList?.add('home-view');$('homeScreen').hidden=false;renderHome();lastTick=Date.now();
@@ -211,12 +212,12 @@ function hideHome(){
 }
 $('homeBtn').onclick=showHome;
 $('homeScreen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.resume){if(finished&&nextLevel())load(nextLevel().id);else{hideHome();scheduleFit();}}else if(b.dataset.catalogue)showCatalogue();else if(b.dataset.homeMode)levels(b.dataset.homeMode,0);});
-function levels(key=campaign(level),tier=key===campaign(level)?Math.floor((displayNumber(level)-1)/2):0){
+function levels(key=campaign(level),tier=key===campaign(level)?Math.floor((displayNumber(level)-1)/10):0){
  if(!GROUP_NAMES[key])key=campaign(level);
- if(key==='wizard'){modal('<h2>🔒 Wizard</h2><p>Les 108 anciens défis sont conservés avec ta progression. Le bonus sera débloqué après les 100 niveaux de la future campagne complète. Cette version de test contient 20 nouveaux défis.</p><div class="modal-actions"><button class="primary" data-action="close">Retour</button></div>');return;}
+ if(key==='wizard'&&!wizardUnlocked()){modal('<h2>🔒 Wizard</h2><p>Les 108 anciens défis sont conservés avec ta progression. Le bonus sera débloqué après les 100 niveaux des deux campagnes. Termine les deux campagnes pour y accéder.</p><div class="modal-actions"><button class="primary" data-action="close">Retour</button></div>');return;}
  menuCampaign=key;menuTier=Math.max(0,Math.min(4,tier));
- const all=groupLevels(key),list=key==='wizard'?all:all.filter(l=>Math.floor((displayNumber(l)-1)/2)===menuTier);
- modal('<h2>Choisir un niveau</h2><div class="campaign-tabs">'+['color','mono','wizard'].map(k=>'<button class="secondary '+(key===k?'current':'')+'" data-campaign="'+k+'">'+GROUP_NAMES[k]+'</button>').join('')+'</div><p class="campaign-note">'+(key==='color'?'Les couleurs indiquent les paires de bornes.':key==='mono'?'Toutes les bornes ont la même couleur : trouve toi-même les paires.':'Bonus de fin de campagne.')+'</p>'+(key==='wizard'?'':'<div class="tier-tabs">'+TIERS.map((t,i)=>'<button data-tier="'+i+'" class="tier-'+i+' '+(menuTier===i?'current':'')+'">'+t+'<small>'+all.filter(l=>Math.floor((displayNumber(l)-1)/2)===i&&data.levels[l.id]?.completed).length+ '/2</small></button>').join('')+'</div>')+'<div class="level-list">'+list.map(l=>'<button class="secondary level-btn tier-'+menuTier+' '+(l.id===level.id?'current':'')+'" data-level="'+l.id+'">'+(data.levels[l.id]?.completed?'✓ ':'')+displayNumber(l)+' · '+l.name+'<small>'+l.difficulty+' · '+l.w+' × '+l.h+'</small><div class="level-stars" aria-label="'+(data.levels[l.id]?.bestStars||0)+' étoiles">'+stars(data.levels[l.id]?.bestStars||0)+'</div></button>').join('')+'</div>');
+ const all=groupLevels(key),list=key==='wizard'?all:all.filter(l=>Math.floor((displayNumber(l)-1)/10)===menuTier);
+ modal('<h2>Choisir un niveau</h2><div class="campaign-tabs">'+['color','mono','wizard'].map(k=>'<button class="secondary '+(key===k?'current':'')+'" data-campaign="'+k+'">'+GROUP_NAMES[k]+'</button>').join('')+'</div><p class="campaign-note">'+(key==='color'?'Les couleurs indiquent les paires de bornes.':key==='mono'?'Toutes les bornes ont la même couleur : trouve toi-même les paires.':'Bonus de fin de campagne.')+'</p>'+(key==='wizard'?'':'<div class="tier-tabs">'+TIERS.map((t,i)=>'<button data-tier="'+i+'" class="tier-'+i+' '+(menuTier===i?'current':'')+'">'+t+'<small>'+all.filter(l=>Math.floor((displayNumber(l)-1)/10)===i&&data.levels[l.id]?.completed).length+ '/10</small></button>').join('')+'</div>')+'<div class="level-list">'+list.map(l=>'<button class="secondary level-btn tier-'+menuTier+' '+(l.id===level.id?'current':'')+'" data-level="'+l.id+'">'+(data.levels[l.id]?.completed?'✓ ':'')+displayNumber(l)+' · '+l.name+'<small>'+l.difficulty+' · '+l.w+' × '+l.h+'</small><div class="level-stars" aria-label="'+(data.levels[l.id]?.bestStars||0)+' étoiles">'+stars(data.levels[l.id]?.bestStars||0)+'</div></button>').join('')+'</div>');
 }
 function showCatalogue(){
  modal('<h2>Les 12 pièces</h2><p>Les formes et tracés restent identiques. Les couleurs s’adaptent au défi. ● = borne. Les modules M1, M3 et M8 possèdent aussi une face neutre.</p><div class="catalogue-grid">'+CATALOGUE.map(p=>'<article class="catalogue-card"><strong>M'+(p.id+1)+' · '+p.name+'</strong><div class="catalogue-faces">'+[0,1,...(p.neutral?[2]:[])].map(f=>'<div class="catalogue-face">'+mini({id:p.id,r:0,f},15,p)+'<small>'+['A','B','N'][f]+'</small></div>').join('')+'</div></article>').join('')+'</div>');
